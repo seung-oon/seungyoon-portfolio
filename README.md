@@ -11,7 +11,9 @@
 | --- | --- |
 | `index.html` | 홈. 스타일은 요소마다 인라인으로 들어 있고 스크립트는 없다 |
 | `research.html` | 의약품 추천 모델 재현성 연구 상세(7개 트랙) |
-| `styles/`, `scripts/`, `images/` | 이전 디자인("고정 포스터")의 파일. 지금 페이지는 쓰지 않는다 |
+| `images/projects/` | 프로젝트 그림. 홈은 `runify-course`, `safewalk-radius`를 쓴다 |
+| `og.png`, `favicon.svg` | 링크 공유 미리보기 이미지와 파비콘 |
+| `styles/`, `scripts/` | 이전 디자인("고정 포스터")의 파일. 지금 페이지는 쓰지 않는다 |
 | `tools/figures/` | 이전 디자인의 그래프 생성 스크립트 |
 
 ## 내용 고치기
