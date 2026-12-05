@@ -20,6 +20,15 @@ body{margin:0;background:#FAFAFA;word-break:keep-all;overflow-wrap:break-word}
 a{color:#1A1A1A}a:hover{color:#4D4D4D}
 a:focus-visible,summary:focus-visible{outline:2px solid #1A1A1A;outline-offset:3px}
 summary::-webkit-details-marker{display:none}
+header{position:sticky;top:0;z-index:10;background:rgba(250,250,250,.88);box-shadow:0 0 0 100vmax rgba(250,250,250,.88);clip-path:inset(0 -100vmax);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+nav a[aria-current]{color:#1A1A1A!important;font-weight:600;box-shadow:inset 0 -2px 0 #1A1A1A}
+[data-c]{cursor:pointer;outline:none}
+[data-c]:hover span:nth-child(2),[data-c]:focus-visible span:nth-child(2){box-shadow:0 0 0 5px rgba(198,255,0,.35)}
+html.js [data-rv]{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
+html.js [data-rv].in{opacity:1;transform:none}
+html.js [data-c]{opacity:0;transform:translateY(12px);transition:opacity .5s ease,transform .5s ease}
+html.js .in [data-c],html.js [data-c].in{opacity:1;transform:none}
+section[id]{scroll-margin-top:80px}
 .c1{font-family:'Anton', 'Pretendard', sans-serif;letter-spacing:0;font-size:28px;line-height:36px;color:#666666}
 .c2{margin:0;font-size:22px;line-height:30px;font-weight:600}
 .c3{margin:0;color:#4D4D4D}
@@ -46,6 +55,8 @@ summary::-webkit-details-marker{display:none}
 .c24{flex:0 0 180px;font-size:14px;line-height:20px}
 .c25{flex:1 1 0;height:12px;background:#EBEBEB;border-radius:999px}
 .c26{flex:0 0 96px;font-weight:700;text-align:right}
+@media (max-width:720px){header{position:static;box-shadow:none;clip-path:none}}
+@media (prefers-reduced-motion:reduce){html.js [data-rv],html.js [data-c]{opacity:1;transform:none;transition:none}}
 @media (max-width:720px){
 h1{font-size:36px!important;line-height:46px!important}
 h2{font-size:26px!important;line-height:36px!important}
@@ -275,5 +286,25 @@ main>section,header,footer>div,#dcc>div{padding-left:20px!important;padding-righ
 </main>
 
 </div>
+<script>
+(function(){
+var d=document,h=d.documentElement;h.classList.add('js');
+var ro=d.querySelector('[data-readout]'),base=ro?ro.textContent:'';
+d.querySelectorAll('[data-c]').forEach(function(c,i){
+c.style.transitionDelay=(i*60)+'ms';
+function on(){if(ro)ro.textContent=c.getAttribute('data-c')}
+function off(){if(ro)ro.textContent=base}
+c.addEventListener('mouseenter',on);c.addEventListener('focus',on);c.addEventListener('mouseleave',off);c.addEventListener('blur',off);
+});
+var blocks=d.querySelectorAll('main>section,main>section article,main>section details');
+blocks.forEach(function(b){b.setAttribute('data-rv','')});
+if(!('IntersectionObserver' in window)){blocks.forEach(function(b){b.classList.add('in')});d.querySelectorAll('[data-c]').forEach(function(c){c.classList.add('in')});return}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+blocks.forEach(function(b){io.observe(b)});
+var links={};d.querySelectorAll('nav a[href^="#"]').forEach(function(a){links[a.getAttribute('href').slice(1)]=a});
+var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){for(var k in links)links[k].removeAttribute('aria-current');var a=links[e.target.id];if(a)a.setAttribute('aria-current','true')}})},{rootMargin:'-45% 0px -50% 0px'});
+d.querySelectorAll('main>section[id]').forEach(function(x){so.observe(x)});
+})();
+</script>
 </body>
 </html>
