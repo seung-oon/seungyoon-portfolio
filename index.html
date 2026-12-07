@@ -44,7 +44,7 @@
 </div>
 
 <figure class="plot">
-<h2 class="plot__title">같은 모델인데 환자군에 따라 정확도가 다릅니다</h2>
+<h2 class="plot__title">같은 모델, 환자군마다 다른 정확도</h2>
 <div class="plot__area" role="group" aria-label="환자군 10개의 정확도(test Jaccard)를 낮은 순으로 찍은 점 그림. 가장 낮은 환자군 0.467, 가장 높은 환자군 0.541, 논문 값 0.511">
 <span class="plot__tick" style="bottom: 18.75%"><i>0.45</i></span>
 <span class="plot__tick" style="bottom: 50.00%"><i>0.50</i></span>
@@ -63,11 +63,11 @@
 <div class="pt is-end" tabindex="0" data-c="환자군 평균 0.541, 95% 신뢰구간 0.521~0.560, 방문 171건" aria-label="환자군 평균 0.541, 95% 신뢰구간 0.521~0.560, 방문 171건" style="--m: 75.63%; --lo: 63.13%; --hi: 87.50%; --i: 9"><span class="pt__ci"></span><span class="pt__dot"></span><span class="pt__val">0.541</span></div>
 </div>
 </div>
-<p class="plot__read" data-readout aria-live="polite">점에 마우스를 올리거나 점을 누르면 그 환자군의 값이 보입니다.</p>
-<figcaption class="plot__cap">의약품 추천 모델 SafeDrug를 재현한 뒤 환자를 10개 군으로 나눠 정확도(test Jaccard)를 쟀습니다. 점선은 논문 값입니다.</figcaption>
+<p class="plot__read" data-readout aria-live="polite">점에 마우스를 올리거나 점을 누르면 환자군별 값 표시</p>
+<figcaption class="plot__cap">의약품 추천 모델 SafeDrug를 재현한 뒤 환자를 10개 군으로 나눠 잰 정확도(test Jaccard). 점선은 논문 값.</figcaption>
 <dl class="plot__keys">
-<div><dd>0.508~0.515</dd><dt>재현한 정확도. 논문은 0.511</dt></div>
-<div><dd>0.061</dd><dt>환자군 간 격차. p 0.003</dt></div>
+<div><dd>0.508~0.515</dd><dt>재현한 정확도 (논문 0.511)</dt></div>
+<div><dd>0.061</dd><dt>환자군 간 격차 (p 0.003)</dt></div>
 </dl>
 </figure>
 </div>
@@ -78,9 +78,9 @@
 <section class="wrap" aria-label="한눈에 보기">
 <dl class="glance">
 <div class="card"><dd>석사 입학 예정</dd><dt>한양대학교 BigDaS Lab, 2027년 3월</dt></div>
-<div class="card"><dd>추천 모델 4개 재현</dd><dt>SafeDrug, GAMENet, MICRON, HI-DR. 연구 저장소 커밋 148개</dt></div>
-<div class="card"><dd>DCC 2026 장려상</dd><dt>한국지능정보사회진흥원장상, 대학부 5인 팀</dt></div>
-<div class="card"><dd>백엔드 프로젝트 5개</dd><dt>Spring Boot, PostGIS. 해커톤 본선 진출 1회</dt></div>
+<div class="card"><dd>논문 투고 예정</dd><dt>「약물 추천 모델 SafeDrug의 DDI 제약 감사」, 정보처리학회논문지</dt></div>
+<div class="card"><dd>장려상 2건</dd><dt>DCC 2026(한국지능정보사회진흥원장상), 한성인 프레젠테이션 대회</dt></div>
+<div class="card"><dd>모델 재현 4개, 서버 5개</dd><dt>SafeDrug, GAMENet, MICRON, HI-DR 재현. Spring Boot, PostGIS 서버</dt></div>
 </dl>
 </section>
 
@@ -88,22 +88,26 @@
 <div class="sec__grid">
 <div class="sec__head">
 <h2>연구</h2>
-<p>의약품 추천 모델의 논문 수치가 다시 나오는지, 그 수치가 모든 환자에게 고르게 나오는지를 확인하는 독립연구입니다. 2026년부터 하고 있습니다.</p>
+<p>의약품 추천 모델의 논문 수치가 다시 나오는지, 모든 환자에게 고르게 나오는지 확인하는 독립연구. 2026년부터 진행 중.</p>
 <p class="sec__links"><a class="btn" href="/research.html">연구 자세히 보기</a><a class="btn btn--line" href="https://github.com/seung-oon/drug-recommendation-research">저장소</a></p>
 </div>
 <div class="sec__body">
 <ol class="finds card">
 <li>
-<h3>논문 수치는 재현됩니다</h3>
-<p>SafeDrug(IJCAI'21)를 시드 4개로 다시 학습시켰더니 정확도가 0.508~0.515로, 논문 값 0.511과 같은 수준이었습니다.</p>
+<h3>논문 수치 재현</h3>
+<p>SafeDrug(IJCAI'21)를 시드 4개로 다시 학습. 정확도 0.508~0.515로 논문 값 0.511과 같은 수준.</p>
 </li>
 <li class="is-main">
-<h3>그런데 환자군마다 정확도가 다릅니다</h3>
-<p>방문을 진단 텍스트로 10개 군으로 나누면 정확도가 0.467에서 0.541까지 벌어집니다. 보정한 뒤에도 격차는 0.061(p 0.003)입니다. 지금은 이 격차의 원인을 찾고 있습니다.</p>
+<h3>환자군마다 다른 정확도</h3>
+<p>방문을 진단 텍스트로 10개 군으로 나눴을 때 정확도 범위 0.467~0.541. 보정 후 격차 0.061(p 0.003). 현재 원인 분석 중.</p>
 </li>
 <li>
-<h3>단순한 방법이 모델을 이기는 데이터도 있습니다</h3>
-<p>MIMIC-IV에서는 kNN과 직전 처방을 쓰는 기준선(0.494)이 SafeDrug, GAMENet, MICRON(0.440~0.449)보다 높았습니다. 새 가설을 구현하기 전에 먼저 검증하다 확인한 결과입니다.</p>
+<h3>단순한 기준선이 모델을 앞선 사례</h3>
+<p>MIMIC-IV에서 kNN과 직전 처방을 쓰는 기준선은 0.494, SafeDrug, GAMENet, MICRON은 0.440~0.449. 새 가설을 구현하기 전 사전 검증에서 확인.</p>
+</li>
+<li>
+<h3>논문 투고 예정</h3>
+<p>「약물 추천 모델 SafeDrug의 DDI 제약 감사」, 정보처리학회논문지.</p>
 </li>
 </ol>
 </div>
@@ -114,11 +118,11 @@
 <div class="wrap sec__grid">
 <div class="sec__head">
 <h2>DCC 2026 장려상</h2>
-<p>데이터+AI 크리에이터 캠프 대학부 본선에서 <a href="https://www.nia.or.kr/">한국지능정보사회진흥원</a>장상을 받았습니다. 119 신고 전화 음성으로 증상을 분류하고 예측하는 대회였고, 5명이 한 팀이었습니다.</p>
+<p>데이터+AI 크리에이터 캠프 대학부 본선, <a href="https://www.nia.or.kr/">한국지능정보사회진흥원</a>장상 수상. 119 신고 전화 음성으로 증상을 분류하고 예측하는 대회, 5인 팀.</p>
 <p class="sec__links"><a class="btn" href="https://github.com/KozzilzzilE/DCC_Problem">저장소</a></p>
 </div>
 <div class="sec__body">
-<p>드문 증상이 거의 안 잡히는 문제를 손실 가중치를 조정해 풀었습니다. 드문 증상 F1이 0.032에서 0.387로 올랐습니다. 신고자 성별 분류는 혼자 구현했습니다.</p>
+<p>드문 증상이 거의 안 잡히는 문제를 손실 가중치 조정으로 해결. 드문 증상 F1 0.032 → 0.387. 신고자 성별 분류는 단독 구현.</p>
 
 <figure class="bars">
 <p class="bars__title">증상 분류 Macro F1@0.5</p>
@@ -127,8 +131,8 @@
 </figure>
 
 <dl class="facts">
-<div><dd>0.9835</dd><dt>신고자 성별 분류 정확도. Wav2Vec2, 단독 구현</dt></div>
-<div><dd>본선 진출</dd><dt>예선을 거쳐 대학부 본선에서 발표</dt></div>
+<div><dd>0.9835</dd><dt>신고자 성별 분류 정확도 (Wav2Vec2, 단독 구현)</dt></div>
+<div><dd>본선 진출</dd><dt>예선을 거쳐 대학부 본선 발표</dt></div>
 </dl>
 </div>
 </div>
@@ -138,31 +142,31 @@
 <div class="sec__grid">
 <div class="sec__head">
 <h2>백엔드 프로젝트</h2>
-<p>서버도 꾸준히 만들어 왔습니다. 지도 데이터와 경로 탐색을 다루는 서버가 많습니다.</p>
+<p>지도 데이터와 경로 탐색을 다루는 서버 중심.</p>
 </div>
 <div class="sec__body">
 
 <article class="proj card">
 <h3>Runify</h3>
 <p class="proj__meta small">2026.08 / 코스 생성 서버 전담</p>
-<p>사용자가 그린 도형을 실제로 뛸 수 있는 러닝 코스로 바꿔 주는 서버입니다. 꺾인 코스가 곧은 코스보다 점수를 높게 받던 채점 오류를 찾아 고쳤습니다.</p>
+<p>사용자가 그린 도형을 실제로 뛸 수 있는 러닝 코스로 바꿔 주는 서버. 꺾인 코스가 곧은 코스보다 높은 점수를 받던 채점 오류 발견 및 수정.</p>
 <ul class="chips"><li>Spring Boot</li><li>Kafka</li><li>PostGIS</li><li>pgRouting</li></ul>
 <a class="proj__link" href="https://github.com/KozzilzzilE/Running-Sketch-Server">저장소 Running-Sketch-Server</a>
 <figure>
 <img src="/images/projects/runify-course.webp" width="920" height="460" alt="같은 4km 요청의 보정 전 코스와 보정 후 코스. 보정 전 코스는 그린 도형을 벗어난 계단 모양이고, 보정 후 코스는 도형 윤곽을 따라간다">
-<figcaption>같은 4km 요청으로 만든 코스입니다. 왼쪽이 고치기 전, 오른쪽이 고친 뒤입니다.</figcaption>
+<figcaption>같은 4km 요청으로 만든 코스. 왼쪽이 수정 전, 오른쪽이 수정 후.</figcaption>
 </figure>
 </article>
 
 <article class="proj card">
 <h3>Safe-walk</h3>
 <p class="proj__meta small">2026.07 / 팀장, 백엔드 / 경기도 공공데이터 공모전</p>
-<p>한 지점 주변의 CCTV, 보안등, 안심벨, 범죄주의구역을 세어 보행 안전점수를 내는 API입니다.</p>
+<p>한 지점 주변의 CCTV, 보안등, 안심벨, 범죄주의구역을 세어 보행 안전점수를 내는 API.</p>
 <ul class="chips"><li>Spring Boot</li><li>PostgreSQL</li><li>PostGIS</li></ul>
 <a class="proj__link" href="https://github.com/safe-waalk/BE">저장소 safe-waalk/BE</a>
 <figure>
-<img src="/images/projects/safewalk-radius.webp" width="1200" height="675" loading="lazy" alt="보행망 지도 위에 한 지점을 중심으로 반경 100m와 150m 원을 그린 그림">
-<figcaption>반경 100m, 150m 안의 시설을 셉니다.</figcaption>
+<img src="/images/projects/safewalk-radius.webp" width="1200" height="675" alt="보행망 지도 위에 한 지점을 중심으로 반경 100m와 150m 원을 그린 그림">
+<figcaption>반경 100m, 150m 안의 시설 집계.</figcaption>
 </figure>
 </article>
 
@@ -170,27 +174,27 @@
 <article class="card">
 <h3>Wayvi (ReelTrip)</h3>
 <p class="small">2026.11 / 3주 해커톤, 본선 진출</p>
-<p>릴스나 쇼츠 링크를 넣으면 장소를 뽑아 지도 위 여행 동선으로 이어 주는 서비스입니다.</p>
+<p>릴스나 쇼츠 링크에서 장소를 뽑아 지도 위 여행 동선으로 이어 주는 서비스. 백엔드, 프론트엔드, 인프라 전담.</p>
 <p class="small minis__stack">Spring Boot 3, MySQL, Gemini API, Cloud Run</p>
 <a href="https://github.com/Reeltrip/Backend">저장소</a>
 </article>
 <article class="card">
 <h3>ShiftRhythm</h3>
 <p class="small">2026.08</p>
-<p>교대근무자용 생체리듬 코칭 앱입니다. 근무표 사진을 OCR로 읽어 일정을 채워 줍니다.</p>
+<p>교대근무자용 생체리듬 코칭 앱. 근무표 사진을 OCR로 읽어 일정 자동 입력.</p>
 <p class="small minis__stack">Google Document AI, MySQL, Redis</p>
 <a href="https://github.com/2026-1-midtone/Backend">저장소</a>
 </article>
 <article class="card">
 <h3>OnRoot AI</h3>
 <p class="small">2026.05</p>
-<p>시험 일정에 맞춰 Gemini API가 학습 계획을 짜 주는 자격증 학습 플래너입니다.</p>
+<p>시험 일정에 맞춰 Gemini API가 학습 계획을 짜 주는 자격증 학습 플래너.</p>
 <p class="small minis__stack">Gemini API, Spring Data JPA, MySQL</p>
 <a href="https://github.com/On-root-AI/BE">저장소</a>
 </article>
 </div>
 
-<p class="small">그 밖에 Unity 6로 만든 은행 창구 시뮬레이션 <a href="https://github.com/seung-oon/NextPerson">NextPerson</a>이 있습니다.</p>
+<p class="small">그 밖에 Unity 6로 만든 은행 창구 시뮬레이션 <a href="https://github.com/seung-oon/NextPerson">NextPerson</a>.</p>
 </div>
 </div>
 </section>
@@ -203,9 +207,10 @@
 <div class="sec__body">
 <dl class="rows">
 <div class="is-now"><dt>2027.03</dt><dd>한양대학교 BigDaS Lab 석사과정 입학 예정</dd></div>
-<div><dt>2026 – 현재</dt><dd>의약품 추천 모델 재현성 연구 (독립연구)</dd></div>
+<div><dt>2026 – 현재</dt><dd>의약품 추천 모델 재현성 연구 (독립연구), 정보처리학회논문지 투고 예정</dd></div>
 <div><dt>2026.11</dt><dd>DCC 2026 대학부 본선 장려상 (한국지능정보사회진흥원장상)</dd></div>
-<div><dt>2026.11</dt><dd>Wayvi 해커톤 본선 진출</dd></div>
+<div><dt>2026.11</dt><dd>한성인 프레젠테이션 대회 장려상</dd></div>
+<div><dt>2026.11</dt><dd>Wayvi 해커톤 본선 진출 (백엔드, 프론트엔드, 인프라 전담)</dd></div>
 <div><dt>2026.08</dt><dd>Runify, ShiftRhythm 백엔드</dd></div>
 <div><dt>2026.07</dt><dd>Safe-walk 팀장, 경기도 공공데이터 공모전</dd></div>
 <div><dt>2026.03 – 05</dt><dd>멋쟁이사자처럼 14기 백엔드 1팀</dd></div>

@@ -29,8 +29,8 @@
 <div class="hero page-head">
 <div class="wrap page-head__in">
 <h1>의약품 추천 모델 재현성 연구</h1>
-<p class="hero__lead">MIMIC-III/IV로 의약품 추천 모델을 다시 돌려 보고, 그 위에서 확장과 검증을 시도한 기록입니다. 논문에 적힌 숫자가 다시 나오는지, 어느 환자군에서나 똑같이 나오는지를 트랙 7개로 나눠 확인했습니다.</p>
-<p class="hero__who small">2026년부터 진행 중인 독립연구입니다. Python과 PyTorch로 HI-DR, SafeDrug, GAMENet, MICRON을 다뤘고 저장소 커밋은 148개입니다.</p>
+<p class="hero__lead">MIMIC-III/IV로 의약품 추천 모델을 다시 돌려 보고, 그 위에서 확장과 검증을 시도한 기록. 논문에 적힌 숫자가 다시 나오는지, 어느 환자군에서나 똑같이 나오는지를 트랙 7개로 나눠 확인.</p>
+<p class="hero__who small">2026년부터 진행 중인 독립연구. Python과 PyTorch로 HI-DR, SafeDrug, GAMENet, MICRON을 다뤘고 저장소 커밋 148개. 「약물 추천 모델 SafeDrug의 DDI 제약 감사」 정보처리학회논문지 투고 예정.</p>
 </div>
 </div>
 
@@ -46,17 +46,17 @@
 <div>
 <span class="small">트랙 04, 재현</span>
 <b>0.508~0.515</b>
-<p>SafeDrug의 test Jaccard입니다(MIMIC-III, 시드 0~3). 원 논문 값은 0.511입니다.</p>
+<p>SafeDrug의 test Jaccard(MIMIC-III, 시드 0~3). 원 논문 값 0.511.</p>
 </div>
 <div>
 <span class="small">트랙 04, 군집별 격차</span>
 <b>0.061</b>
-<p>SafeDrug의 군집 간 Jaccard 격차입니다(보정 후, 풀링 기준, p 0.003). 보정 전에는 0.074입니다. 시드 쌍 순위상관은 0.90~0.98입니다.</p>
+<p>SafeDrug의 군집 간 Jaccard 격차(보정 후, 풀링 기준, p 0.003). 보정 전 0.074, 시드 쌍 순위상관 0.90~0.98.</p>
 </div>
 <div>
 <span class="small">트랙 06, DDI 제약</span>
 <b>0.030 → 0.016</b>
-<p>DDI 페널티를 끄면 군집 간 초과 DDI 격차가 절반 수준으로 줄고 유의성도 사라집니다(k=10, 4시드).</p>
+<p>DDI 페널티를 끄면 군집 간 초과 DDI 격차가 절반 수준으로 줄고 유의성도 소실(k=10, 4시드).</p>
 </div>
 </div>
 </div>
@@ -67,16 +67,16 @@
 <div class="sec__grid">
 <div class="sec__head">
 <h2>격차를 찾아 들어간 순서</h2>
-<p>재현부터 하고, 격차가 보여서 원인 가설을 하나씩 확인하는 중입니다.</p>
+<p>재현 후 드러난 격차의 원인 가설을 하나씩 확인하는 중.</p>
 </div>
 <div class="sec__body">
 <ol class="path card">
-<li><span class="path__no">1</span><span><strong>재현</strong><br><span class="small">트랙 02, 04</span></span><span>SafeDrug test Jaccard 0.508~0.515. 원 논문은 0.511입니다.</span></li>
-<li><span class="path__no">2</span><span><strong>격차 발견</strong><br><span class="small">트랙 04</span></span><span>군집 간 Jaccard 격차가 0.061(p 0.003)로 나왔습니다.</span></li>
-<li><span class="path__no">3</span><span><strong>가설 1: 표현 부족</strong><br><span class="small">트랙 05</span></span><span>Jaccard는 0.508에서 0.518로 올랐지만 격차는 그대로였습니다. 기각했습니다.</span></li>
-<li class="is-now"><span class="path__no">4</span><span><strong>가설 2: DDI 제약</strong><br><span class="small">트랙 06</span></span><span>페널티를 끄면 초과 DDI 격차가 0.030에서 0.016으로 줄어듭니다. 아직 분석 중입니다.</span></li>
+<li><span class="path__no">1</span><span><strong>재현</strong><br><span class="small">트랙 02, 04</span></span><span>SafeDrug test Jaccard 0.508~0.515, 원 논문 0.511.</span></li>
+<li><span class="path__no">2</span><span><strong>격차 발견</strong><br><span class="small">트랙 04</span></span><span>군집 간 Jaccard 격차 0.061(p 0.003).</span></li>
+<li><span class="path__no">3</span><span><strong>가설 1: 표현 부족</strong><br><span class="small">트랙 05</span></span><span>Jaccard 0.508 → 0.518, 격차는 그대로. 기각.</span></li>
+<li class="is-now"><span class="path__no">4</span><span><strong>가설 2: DDI 제약</strong><br><span class="small">트랙 06</span></span><span>페널티를 끄면 초과 DDI 격차 0.030 → 0.016. 분석 중.</span></li>
 </ol>
-<p class="small">이 흐름에서 벗어난 트랙도 있습니다. 트랙 01은 SOTA 리뷰, 트랙 03은 장기 기능 피처(본 학습 전), 트랙 07은 급성/만성 가설 사전검증(반증)입니다.</p>
+<p class="small">이 흐름 밖의 트랙: 01 SOTA 리뷰, 03 장기 기능 피처(본 학습 전), 07 급성/만성 가설 사전검증(반증).</p>
 </div>
 </div>
 </section>
@@ -93,7 +93,7 @@
 <div>
 <h3>SOTA 리뷰</h3>
 <p class="small">문서 5편</p>
-<p>MR-DTR(WWW'25), CausalMed(CIKM'24), SubRec(NeurIPS'25)을 정독하고 세 논문의 데이터와 전처리를 비교했습니다.</p>
+<p>MR-DTR(WWW'25), CausalMed(CIKM'24), SubRec(NeurIPS'25) 정독, 세 논문의 데이터와 전처리 비교.</p>
 </div>
 </article>
 
@@ -102,8 +102,8 @@
 <div>
 <h3>HI-DR 재현</h3>
 <p class="small">HI-DR (AAAI'25) / 시드 5개 실험 완료</p>
-<p>HI-DR(AAAI'25)의 공개 구현을 다시 돌려 논문 수치가 재현되는지 확인했습니다.</p>
-<p class="is-key">논문 평가 방식 그대로 잰 테스트 결과는 Jaccard 0.6653 ± 0.0808, PRAUC 0.8303, DDI 0.0804입니다.</p>
+<p>HI-DR(AAAI'25)의 공개 구현을 다시 돌려 논문 수치 재현 여부 확인.</p>
+<p class="is-key">논문 평가 방식 그대로 잰 테스트 결과: Jaccard 0.6653 ± 0.0808, PRAUC 0.8303, DDI 0.0804.</p>
 </div>
 </article>
 
@@ -112,7 +112,7 @@
 <div>
 <h3>SafeDrug + 장기 기능</h3>
 <p class="small">파이프라인 완성 / GPU 스모크 테스트까지</p>
-<p>MIMIC-IV 레코드를 ICD-9+10 기준으로 다시 만들고, SafeDrug에 신장·간 기능 피처를 넣었습니다. 지금 있는 기록은 1 epoch, 4명 규모로 돌린 스모크 테스트뿐이고 본 학습 결과는 아직 없습니다.</p>
+<p>MIMIC-IV 레코드를 ICD-9+10 기준으로 재구축, SafeDrug에 신장·간 기능 피처 주입. 현재 기록은 1 epoch, 4명 규모의 스모크 테스트뿐이며 본 학습 결과는 아직 없음.</p>
 </div>
 </article>
 
@@ -121,7 +121,7 @@
 <div>
 <h3>군집별 공정성</h3>
 <p class="small">MIMIC-III 6,350명 / 15,032방문 / 4시드</p>
-<p>방문을 진단 텍스트로 군집화해 군집별 정확도 격차를 검정했습니다. 격차를 줄여 보려고 개입 9종도 시험했습니다.</p>
+<p>방문을 진단 텍스트로 군집화해 군집별 정확도 격차 검정. 격차를 줄이는 개입 9종 시험.</p>
 <ul>
 <li>재현: test Jaccard 0.508~0.515 (시드 0~3), 원 논문 0.511</li>
 <li>군집 간 Jaccard 격차 0.061 (보정 후, 풀링 기준, p 0.003)</li>
@@ -135,8 +135,8 @@
 <div>
 <h3>급성 attention</h3>
 <p class="small">S0~S3 / v1, v2, 지도</p>
-<p>입원 시점 텍스트 attention으로 방문 표현을 바꿔 봤습니다. 격차의 원인이 표현 부족인지 보려는 절제 실험입니다.</p>
-<p class="is-key">Jaccard는 0.508에서 0.518로 올랐습니다. 주진단을 지도하면 hit@1이 56%까지 나오지만 정확도는 떨어졌고, 군집 격차는 줄지 않았습니다.</p>
+<p>입원 시점 텍스트 attention으로 방문 표현 변경. 격차의 원인이 표현 부족인지 보는 절제 실험.</p>
+<p class="is-key">Jaccard 0.508 → 0.518. 주진단을 지도하면 hit@1 56%지만 정확도 하락, 군집 격차는 그대로.</p>
 </div>
 </article>
 
@@ -145,8 +145,8 @@
 <div>
 <h3>DDI 제약</h3>
 <p class="small">4시드 / 보고서</p>
-<p>SafeDrug의 DDI 행렬이 어디서 왔는지 추적해 안전성 격차의 원인을 검증하고, 허용 목록 수정안을 냈습니다.</p>
-<p class="is-key">페널티를 끄면 초과 DDI 격차가 0.030에서 0.016으로 줄고 유의성이 사라집니다.</p>
+<p>SafeDrug DDI 행렬의 출처를 추적해 안전성 격차의 원인 검증, 허용 목록 수정안 제시.</p>
+<p class="is-key">페널티를 끄면 초과 DDI 격차 0.030 → 0.016, 유의성 소실.</p>
 </div>
 </article>
 
@@ -155,14 +155,14 @@
 <div>
 <h3>급성/만성 사전검증</h3>
 <p class="small">가설 반증 / 방향 재설정</p>
-<p>급성/만성 분리 가설을 구현하기 전에 먼저 검증했습니다. GAMENet과 MICRON을 재현해 kNN 기준선과 비교했습니다.</p>
+<p>급성/만성 분리 가설을 구현 전에 검증. GAMENet과 MICRON을 재현해 kNN 기준선과 비교.</p>
 <figure class="bars">
 <p class="bars__title">MIMIC-IV, Jaccard</p>
 <div class="bars__row is-main"><span>kNN + 직전 처방 기준선</span><div class="bars__track"><div class="bars__fill" style="width: 82.3%"></div></div><b>0.494</b></div>
 <div class="bars__row"><span>SafeDrug, GAMENet, MICRON</span><div class="bars__track"><div class="bars__fill" style="width: 74.8%"></div></div><b class="nw">0.440~0.449</b></div>
-<figcaption>막대 눈금은 0에서 0.6까지이고, 모델 막대는 상한인 0.449로 그렸습니다.</figcaption>
+<figcaption>막대 눈금은 0~0.6, 모델 막대는 상한 0.449 기준.</figcaption>
 </figure>
-<p class="is-key">MIMIC-III에서는 모델이 직전 처방 복사 기준선보다 0.045 앞섰는데, MIMIC-IV에서는 단순한 기준선이 세 모델을 모두 앞섰습니다.</p>
+<p class="is-key">MIMIC-III에서는 모델이 직전 처방 복사 기준선보다 0.045 우위, MIMIC-IV에서는 단순 기준선이 세 모델보다 우위.</p>
 </div>
 </article>
 
@@ -195,11 +195,11 @@
 </div>
 <div class="card is-wide">
 <h3>재현 방법과 출처</h3>
-<p>MIMIC-III/IV는 PhysioNet 약관에 따라 직접 받아서, 트랙별 README에 적힌 위치에 두면 됩니다. 트랙 02는 Bigdasgit/HI-DR 포크에서 출발했고, 트랙 03~07은 SafeDrug, GAMENet, MICRON의 공개 구현을 참조했습니다.</p>
+<p>MIMIC-III/IV는 PhysioNet 약관에 따라 직접 받아 트랙별 README에 적힌 위치에 배치. 트랙 02는 Bigdasgit/HI-DR 포크에서 출발, 트랙 03~07은 SafeDrug, GAMENet, MICRON의 공개 구현 참조.</p>
 </div>
 <div class="card is-wide is-next">
-<h3>다음은 모델 서빙</h3>
-<p>대학원에서 연구한 모델을 직접 서빙하는 단계까지 만들어 볼 계획입니다.</p>
+<h3>다음 목표: 모델 서빙</h3>
+<p>대학원에서 연구한 모델을 직접 서빙하는 단계까지 구축할 계획.</p>
 </div>
 </div>
 </div>
