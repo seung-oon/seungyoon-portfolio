@@ -4,196 +4,124 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>의약품 추천 모델 재현성 연구 · 김승윤</title>
-<meta name="description" content="MIMIC-III/IV 기반 의약품 추천 모델 재현성 연구의 7개 트랙 기록입니다.">
+<meta name="description" content="MIMIC-III/IV로 의약품 추천 모델을 다시 돌려 본 재현성 연구의 트랙 7개 기록입니다.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="의약품 추천 모델 재현성 연구 · 김승윤">
-<meta property="og:description" content="MIMIC-III/IV 기반 의약품 추천 모델 재현성 연구의 7개 트랙 기록입니다.">
+<meta property="og:description" content="MIMIC-III/IV로 의약품 추천 모델을 다시 돌려 본 재현성 연구의 트랙 7개 기록입니다.">
 <meta property="og:image" content="https://seungyoon-portfolio.vercel.app/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&display=swap">
-<style>
-html{scroll-behavior:smooth}
-body{margin:0;background:#FAFAFA;word-break:keep-all;overflow-wrap:break-word}
-a{color:#1A1A1A}a:hover{color:#4D4D4D}
-a:focus-visible,summary:focus-visible{outline:2px solid #1A1A1A;outline-offset:3px}
-summary::-webkit-details-marker{display:none}
-header{position:sticky;top:0;z-index:10;background:rgba(250,250,250,.88);box-shadow:0 0 0 100vmax rgba(250,250,250,.88);clip-path:inset(0 -100vmax);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-nav a[aria-current]{color:#1A1A1A!important;font-weight:600;box-shadow:inset 0 -2px 0 #1A1A1A}
-[data-c]{cursor:pointer;outline:none}
-[data-c]:hover span:nth-child(2),[data-c]:focus-visible span:nth-child(2){box-shadow:0 0 0 5px rgba(198,255,0,.35)}
-html.js [data-rv]{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
-html.js [data-rv].in{opacity:1;transform:none}
-html.js [data-c]{opacity:0;transform:translateY(12px);transition:opacity .5s ease,transform .5s ease}
-html.js .in [data-c],html.js [data-c].in{opacity:1;transform:none}
-section[id]{scroll-margin-top:80px}
-.c1{font-family:'Anton', 'Pretendard', sans-serif;letter-spacing:0;font-size:28px;line-height:36px;color:#666666}
-.c2{margin:0;font-size:22px;line-height:30px;font-weight:600}
-.c3{margin:0;color:#4D4D4D}
-.c4{background:#FFFFFF;border:1px solid #EBEBEB;border-radius:18px;padding:32px;display:flex;flex-wrap:wrap;gap:16px 40px}
-.c5{flex:1 1 280px;min-width:0;display:flex;flex-direction:column;gap:8px}
-.c6{font-size:14px;line-height:20px;color:#666666}
-.c7{padding:8px 16px;background:#FFFFFF;border:1px solid #EBEBEB;border-radius:999px;font-size:14px;line-height:20px}
-.c8{font-size:14px;line-height:20px;font-weight:600;color:#666666}
-.c9{flex:2 1 520px;min-width:0;display:flex;flex-direction:column;gap:12px}
-.c10{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
-.c11{font-size:20px;line-height:28px;font-weight:600}
-.c12{font-size:14px;line-height:22px;color:#4D4D4D}
-.c13{margin:0;font-weight:600}
-.c14{font-family:'Anton', 'Pretendard', sans-serif;letter-spacing:0;font-size:44px;line-height:52px}
-.c15{background:#FFFFFF;border:1px solid #EBEBEB;border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:8px}
-.c16{margin:0;padding-left:20px;color:#4D4D4D;display:flex;flex-direction:column;gap:4px}
-.c17{flex:1 1 360px;min-width:0;background:#FFFFFF;border:1px solid #EBEBEB;border-radius:18px;padding:32px;display:flex;flex-direction:column;gap:12px}
-.c18{background:#23251F;border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:12px}
-.c19{font-size:14px;line-height:20px;font-weight:600;color:#B3B3B3}
-.c20{margin:0;font-size:14px;line-height:22px;color:#B3B3B3}
-.c21{margin:0;font-size:32px;line-height:48px;font-weight:700}
-.c22{flex:2 1 520px;min-width:0;display:flex;flex-direction:column;gap:16px}
-.c23{display:flex;align-items:center;gap:16px}
-.c24{flex:0 0 180px;font-size:14px;line-height:20px}
-.c25{flex:1 1 0;height:12px;background:#EBEBEB;border-radius:999px}
-.c26{flex:0 0 96px;font-weight:700;text-align:right}
-@media (max-width:720px){header{position:static;box-shadow:none;clip-path:none}}
-@media (prefers-reduced-motion:reduce){html.js [data-rv],html.js [data-c]{opacity:1;transform:none;transition:none}}
-@media (max-width:720px){
-h1{font-size:36px!important;line-height:46px!important}
-h2{font-size:26px!important;line-height:36px!important}
-main>section,header,footer>div,#dcc>div{padding-left:20px!important;padding-right:20px!important}
-[data-m="hide"]{display:none!important}
-[data-m="flush"]{padding-left:0!important}
-[data-m="pad"]{padding:28px 24px!important}
-}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@700&family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="/styles/site.css">
 </head>
 <body>
-<div style="background: #FAFAFA; color: #1A1A1A; font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, 'Apple SD Gothic Neo', sans-serif; letter-spacing: -0.025em; font-size: 16px; line-height: 24px">
 
-<header style="max-width: 1200px; margin: 0 auto; padding: 24px 40px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
-<a href="/" style="font-size: 18px; line-height: 26px; font-weight: 700; text-decoration: none">Seungyoon Kim</a>
-<a href="/" style="padding: 10px 20px; text-decoration: none; font-weight: 600; border: 1px solid #EBEBEB; background: #FFFFFF; border-radius: 999px">홈으로</a>
+<div class="hero page-head" id="top">
+<header class="wrap top">
+<a class="top__name" href="/">김승윤</a>
+<nav class="top__nav" aria-label="주요 메뉴">
+<a href="/">홈으로</a>
+<a href="https://github.com/seung-oon/drug-recommendation-research">연구 저장소</a>
+</nav>
 </header>
+<div class="wrap page-head__in">
+<h1>의약품 추천 모델 재현성 연구</h1>
+<p class="hero__lead">MIMIC-III/IV로 의약품 추천 모델을 다시 돌려 보고, 그 위에서 확장과 검증을 시도한 기록입니다. 논문에 적힌 숫자가 다시 나오는지, 어느 환자군에서나 똑같이 나오는지를 트랙 7개로 나눠 확인했습니다.</p>
+<p class="hero__who small">2026년부터 진행 중인 독립연구입니다. Python과 PyTorch로 HI-DR, SafeDrug, GAMENet, MICRON을 다뤘고 저장소 커밋은 148개입니다.</p>
+</div>
+</div>
 
 <main>
-<section style="max-width: 1200px; margin: 0 auto; padding: 56px 40px 48px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
-<span style="font-size: 14px; line-height: 20px; font-weight: 600; color: #425B00">연구 · 2026 – 진행 중 · 독립연구</span>
-<h1 style="margin: 0; font-size: 52px; line-height: 68px; font-weight: 700; max-width: 900px">의약품 추천 모델 재현성 연구</h1>
-<p style="margin: 0; font-size: 20px; line-height: 32px; color: #4D4D4D; max-width: 820px">MIMIC-III/IV 기반 의약품 추천 모델을 재현하고, 그 위에서 확장과 검증을 시도한 기록입니다. 논문에 적힌 숫자가 다시 나오는지, 모든 환자군에서 똑같이 나오는지를 7개 트랙으로 확인합니다.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 8px">
-<span class="c7">Python</span>
-<span class="c7">PyTorch</span>
-<span class="c7">MIMIC-III / IV</span>
-<span class="c7">HI-DR · SafeDrug · GAMENet · MICRON</span>
-<span class="c7">148 커밋</span>
-</div>
-<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px">
-<a href="https://github.com/seung-oon/drug-recommendation-research" style="padding: 20px 32px; background: #333333; color: #FFFFFF; border-radius: 999px; font-weight: 600; line-height: 20px; text-decoration: none">GitHub 저장소</a>
-</div>
-</section>
 
-<section aria-label="핵심 결과" style="max-width: 1200px; margin: 0 auto; padding: 0 40px 72px; box-sizing: border-box">
-<div style="background: #1A1A1A; color: #FFFFFF; border-radius: 24px; padding: 48px; display: flex; flex-direction: column; gap: 36px">
-<div style="display: flex; flex-direction: column; gap: 8px">
-<span style="font-size: 14px; line-height: 20px; font-weight: 600; color: #C6FF00">핵심 결과</span>
-<h2 style="margin: 0; font-size: 28px; line-height: 40px; font-weight: 700">세 가지를 확인했습니다</h2>
+<section class="sec wrap">
+<div class="sec__grid">
+<div class="sec__head">
+<h2>지금까지 확인한 것</h2>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px">
-<div style="background: #C6FF00; color: #1A1A1A; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
-<span style="font-size: 14px; line-height: 20px; font-weight: 600">트랙 04 · 재현</span>
-<span class="c14">0.508~0.515</span>
-<p style="margin: 0; font-size: 14px; line-height: 22px">SafeDrug test Jaccard입니다(MIMIC-III, 시드 0~3). 원 논문 값은 0.511입니다.</p>
+<div class="sec__body">
+<div class="found">
+<div>
+<span class="small">트랙 04, 재현</span>
+<b>0.508~0.515</b>
+<p>SafeDrug의 test Jaccard입니다(MIMIC-III, 시드 0~3). 원 논문 값은 0.511입니다.</p>
 </div>
-<div class="c18">
-<span class="c19">트랙 04 · 군집별 격차</span>
-<span class="c14">0.061</span>
-<p class="c20">SafeDrug의 군집 간 Jaccard 격차입니다(보정 후, 풀링 기준, p 0.003). 시드 쌍 순위상관은 0.90~0.98입니다.</p>
+<div>
+<span class="small">트랙 04, 군집별 격차</span>
+<b>0.061</b>
+<p>SafeDrug의 군집 간 Jaccard 격차입니다(보정 후, 풀링 기준, p 0.003). 시드 쌍 순위상관은 0.90~0.98입니다.</p>
 </div>
-<div class="c18">
-<span class="c19">트랙 06 · DDI 제약</span>
-<span class="c14">0.030 → 0.016</span>
-<p class="c20">DDI 페널티를 끄면 군집 간 초과 DDI 격차가 절반으로 줄고 유의성이 사라집니다(k=10, 4시드).</p>
+<div>
+<span class="small">트랙 06, DDI 제약</span>
+<b>0.030 → 0.016</b>
+<p>DDI 페널티를 끄면 군집 간 초과 DDI 격차가 절반 수준으로 줄고 유의성도 사라집니다(k=10, 4시드).</p>
+</div>
 </div>
 </div>
 </div>
 </section>
 
-<section style="max-width: 1200px; margin: 0 auto; padding: 0 40px 72px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
-<h2 class="c21">격차를 찾아 들어간 순서</h2>
-<ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px">
-<li class="c15">
-<span class="c10"><span class="c1">1</span><span class="c8">트랙 02 · 04</span></span>
-<span class="c11">재현</span>
-<span class="c12">SafeDrug test Jaccard 0.508~0.515, 원 논문 0.511</span>
-</li>
-<li class="c15">
-<span class="c10"><span class="c1">2</span><span class="c8">트랙 04</span></span>
-<span class="c11">격차 발견</span>
-<span class="c12">군집 간 Jaccard 격차 0.061, p 0.003</span>
-</li>
-<li class="c15">
-<span class="c10"><span class="c1">3</span><span class="c8">트랙 05</span></span>
-<span class="c11">가설 1: 표현 부족</span>
-<span class="c12">Jaccard 0.508 → 0.518, 격차는 그대로. 기각</span>
-</li>
-<li style="background: #F8FFE5; border: 1px solid #EBEBEB; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 8px">
-<span class="c10"><span class="c1">4</span><span class="c8">트랙 06</span></span>
-<span class="c11">가설 2: DDI 제약</span>
-<span class="c12">페널티를 끄면 초과 DDI 격차 0.030 → 0.016. 분석 중</span>
-</li>
+<section class="sec wrap">
+<div class="sec__grid">
+<div class="sec__head">
+<h2>격차를 찾아 들어간 순서</h2>
+<p>재현부터 하고, 격차가 보여서 원인 가설을 하나씩 확인하는 중입니다.</p>
+</div>
+<div class="sec__body">
+<ol class="path">
+<li><span class="path__no">1</span><span><strong>재현</strong><br><span class="small">트랙 02, 04</span></span><span>SafeDrug test Jaccard 0.508~0.515. 원 논문은 0.511입니다.</span></li>
+<li><span class="path__no">2</span><span><strong>격차 발견</strong><br><span class="small">트랙 04</span></span><span>군집 간 Jaccard 격차가 0.061(p 0.003)로 나왔습니다.</span></li>
+<li><span class="path__no">3</span><span><strong>가설 1: 표현 부족</strong><br><span class="small">트랙 05</span></span><span>Jaccard는 0.508에서 0.518로 올랐지만 격차는 그대로였습니다. 기각했습니다.</span></li>
+<li class="is-now"><span class="path__no">4</span><span><strong>가설 2: DDI 제약</strong><br><span class="small">트랙 06</span></span><span>페널티를 끄면 초과 DDI 격차가 0.030에서 0.016으로 줄어듭니다. 아직 분석 중입니다.</span></li>
 </ol>
-<p style="margin: 0; font-size: 14px; line-height: 22px; color: #4D4D4D">곁가지: 트랙 01 SOTA 리뷰, 트랙 03 장기 기능 피처(본 학습 전), 트랙 07 급성/만성 가설 사전검증(반증).</p>
+<p class="small">이 흐름에서 벗어난 트랙도 있습니다. 트랙 01은 SOTA 리뷰, 트랙 03은 장기 기능 피처(본 학습 전), 트랙 07은 급성/만성 가설 사전검증(반증)입니다.</p>
+</div>
+</div>
 </section>
 
-<section style="max-width: 1200px; margin: 0 auto; padding: 0 40px 72px; box-sizing: border-box; display: flex; flex-direction: column; gap: 32px">
-<h2 class="c21">트랙별 기록</h2>
-
-<div style="display: flex; flex-direction: column; gap: 12px">
-
-<article class="c4">
-<div class="c5">
-<span class="c1">01</span>
-<h3 class="c2">SOTA 리뷰</h3>
-<span class="c6">문서 5편</span>
+<section class="sec wrap">
+<div class="sec__grid">
+<div class="sec__head">
+<h2>트랙별 기록</h2>
 </div>
-<div class="c9">
-<p class="c3">MR-DTR(WWW'25), CausalMed(CIKM'24), SubRec(NeurIPS'25)을 정독하고 세 논문의 데이터와 전처리를 비교했습니다.</p>
+<div class="sec__body">
+
+<article class="track">
+<span class="track__no">01</span>
+<div>
+<h3>SOTA 리뷰</h3>
+<p class="small">문서 5편</p>
+<p>MR-DTR(WWW'25), CausalMed(CIKM'24), SubRec(NeurIPS'25)을 정독하고 세 논문의 데이터와 전처리를 비교했습니다.</p>
 </div>
 </article>
 
-<article class="c4">
-<div class="c5">
-<span class="c1">02</span>
-<h3 class="c2">HI-DR 재현</h3>
-<span class="c6">HI-DR (AAAI'25) · 5-seed 실험 완료</span>
-</div>
-<div class="c22">
-<p class="c3">HI-DR(AAAI'25)의 공개 구현을 다시 돌려 논문 수치가 재현되는지 확인했습니다.</p>
-<p class="c13">논문 평가 방식 그대로 잰 테스트 결과는 Jaccard 0.6653 ± 0.0808, PRAUC 0.8303, DDI 0.0804입니다.</p>
+<article class="track">
+<span class="track__no">02</span>
+<div>
+<h3>HI-DR 재현</h3>
+<p class="small">HI-DR (AAAI'25) / 시드 5개 실험 완료</p>
+<p>HI-DR(AAAI'25)의 공개 구현을 다시 돌려 논문 수치가 재현되는지 확인했습니다.</p>
+<p class="is-key">논문 평가 방식 그대로 잰 테스트 결과는 Jaccard 0.6653 ± 0.0808, PRAUC 0.8303, DDI 0.0804입니다.</p>
 </div>
 </article>
 
-<article class="c4">
-<div class="c5">
-<span class="c1">03</span>
-<h3 class="c2">SafeDrug + 장기 기능</h3>
-<span class="c6">파이프라인 완성 · GPU 스모크까지</span>
-</div>
-<div class="c9">
-<p class="c3">MIMIC-IV 레코드를 ICD-9+10으로 재구축하고 SafeDrug에 신·간 기능 피처를 주입했습니다. 현재 기록은 1 epoch, 4명 규모의 스모크 테스트이고 본 학습 결과는 아직 없습니다.</p>
+<article class="track">
+<span class="track__no">03</span>
+<div>
+<h3>SafeDrug + 장기 기능</h3>
+<p class="small">파이프라인 완성 / GPU 스모크 테스트까지</p>
+<p>MIMIC-IV 레코드를 ICD-9+10 기준으로 다시 만들고, SafeDrug에 신장·간 기능 피처를 넣었습니다. 지금 있는 기록은 1 epoch, 4명 규모로 돌린 스모크 테스트뿐이고 본 학습 결과는 아직 없습니다.</p>
 </div>
 </article>
 
-<article class="c4">
-<div class="c5">
-<span class="c1">04</span>
-<h3 class="c2">군집별 공정성</h3>
-<span class="c6">MIMIC-III 6,350명 / 15,032방문 · 4시드</span>
-</div>
-<div class="c9">
-<p class="c3">진단 텍스트로 방문을 군집화해 군집별 정확도 격차를 검정하고, 격차를 줄이는 개입 9종을 시험했습니다.</p>
-<ul class="c16">
+<article class="track">
+<span class="track__no">04</span>
+<div>
+<h3>군집별 공정성</h3>
+<p class="small">MIMIC-III 6,350명 / 15,032방문 / 4시드</p>
+<p>방문을 진단 텍스트로 군집화해 군집별 정확도 격차를 검정했습니다. 격차를 줄여 보려고 개입 9종도 시험했습니다.</p>
+<ul>
 <li>재현: test Jaccard 0.508~0.515 (시드 0~3), 원 논문 0.511</li>
 <li>군집 간 Jaccard 격차 0.061 (보정 후, 풀링 기준, p 0.003)</li>
 <li>시드 쌍 순위상관 0.90~0.98, 학습셋 약물 빈도와의 상관 +0.71</li>
@@ -201,110 +129,98 @@ main>section,header,footer>div,#dcc>div{padding-left:20px!important;padding-righ
 </div>
 </article>
 
-<article class="c4">
-<div class="c5">
-<span class="c1">05</span>
-<h3 class="c2">급성 attention</h3>
-<span class="c6">S0~S3 · v1 / v2 / 지도</span>
-</div>
-<div class="c9">
-<p class="c3">입원 시점 텍스트 attention으로 방문 표현을 바꿔, 격차의 원인이 표현 부족인지 절제 실험으로 확인했습니다.</p>
-<p class="c13">Jaccard 0.508 → 0.518. 주진단을 지도하면 hit@1 56%지만 정확도가 떨어졌고, 군집 격차는 줄지 않았습니다.</p>
+<article class="track">
+<span class="track__no">05</span>
+<div>
+<h3>급성 attention</h3>
+<p class="small">S0~S3 / v1, v2, 지도</p>
+<p>입원 시점 텍스트 attention으로 방문 표현을 바꿔 봤습니다. 격차의 원인이 표현 부족인지 보려는 절제 실험입니다.</p>
+<p class="is-key">Jaccard는 0.508에서 0.518로 올랐습니다. 주진단을 지도하면 hit@1이 56%까지 나오지만 정확도는 떨어졌고, 군집 격차는 줄지 않았습니다.</p>
 </div>
 </article>
 
-<article class="c4">
-<div class="c5">
-<span class="c1">06</span>
-<h3 class="c2">DDI 제약</h3>
-<span class="c6">4시드 · 보고서</span>
-</div>
-<div class="c9">
-<p class="c3">SafeDrug DDI 행렬의 출처를 추적해 안전성 격차의 원인을 검증하고 허용 목록 수정안을 냈습니다.</p>
-<p class="c13">페널티를 끄면 초과 DDI 격차가 0.030에서 0.016으로 줄어 유의성이 사라집니다.</p>
+<article class="track">
+<span class="track__no">06</span>
+<div>
+<h3>DDI 제약</h3>
+<p class="small">4시드 / 보고서</p>
+<p>SafeDrug의 DDI 행렬이 어디서 왔는지 추적해 안전성 격차의 원인을 검증하고, 허용 목록 수정안을 냈습니다.</p>
+<p class="is-key">페널티를 끄면 초과 DDI 격차가 0.030에서 0.016으로 줄고 유의성이 사라집니다.</p>
 </div>
 </article>
 
-<article class="c4">
-<div class="c5">
-<span class="c1">07</span>
-<h3 class="c2">급성/만성 사전검증</h3>
-<span class="c6">가설 반증 · 방향 재설정</span>
-</div>
-<div class="c22">
-<p class="c3">급성/만성 분리 가설을 구현하기 전에 검증했습니다. GAMENet과 MICRON을 재현하고 kNN 기준선과 비교했습니다.</p>
-<div style="display: flex; flex-direction: column; gap: 12px; background: #FAFAFA; border-radius: 12px; padding: 20px">
-<span class="c8">MIMIC-IV · Jaccard</span>
-<div class="c23">
-<span class="c24">kNN + 직전 처방 기준선</span>
-<div class="c25"><div style="width: 82.3%; height: 12px; background: #D3FF4D; border-radius: 999px"></div></div>
-<span class="c26">0.494</span>
-</div>
-<div class="c23">
-<span class="c24">SafeDrug · GAMENet · MICRON</span>
-<div class="c25"><div style="width: 74.8%; height: 12px; background: #999999; border-radius: 999px"></div></div>
-<span class="c26">0.440~0.449</span>
-</div>
-<span style="font-size: 14px; line-height: 20px; color: #4D4D4D">막대 눈금은 0에서 0.6이고, 모델 막대는 상한 0.449로 그렸습니다.</span>
-</div>
-<p class="c13">MIMIC-III에서는 모델이 직전 처방 복사 기준선보다 0.045 앞섰지만, MIMIC-IV에서는 단순 기준선이 세 모델을 앞섰습니다.</p>
+<article class="track">
+<span class="track__no">07</span>
+<div>
+<h3>급성/만성 사전검증</h3>
+<p class="small">가설 반증 / 방향 재설정</p>
+<p>급성/만성 분리 가설을 구현하기 전에 먼저 검증했습니다. GAMENet과 MICRON을 재현해 kNN 기준선과 비교했습니다.</p>
+<figure class="bars">
+<p class="bars__title">MIMIC-IV, Jaccard</p>
+<div class="bars__row is-main"><span>kNN + 직전 처방 기준선</span><div class="bars__track"><div class="bars__fill" style="width: 82.3%"></div></div><b>0.494</b></div>
+<div class="bars__row"><span>SafeDrug, GAMENet, MICRON</span><div class="bars__track"><div class="bars__fill" style="width: 74.8%"></div></div><b class="nw">0.440~0.449</b></div>
+<figcaption>막대 눈금은 0에서 0.6까지이고, 모델 막대는 상한인 0.449로 그렸습니다.</figcaption>
+</figure>
+<p class="is-key">MIMIC-III에서는 모델이 직전 처방 복사 기준선보다 0.045 앞섰는데, MIMIC-IV에서는 단순한 기준선이 세 모델을 모두 앞섰습니다.</p>
 </div>
 </article>
 
+</div>
 </div>
 </section>
 
-<section style="max-width: 1200px; margin: 0 auto; padding: 0 40px 96px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 12px">
-<div class="c17">
-<h2 class="c2">공개하는 것</h2>
-<ul class="c16">
+<section class="sec wrap">
+<div class="sec__grid">
+<div class="sec__head">
+<h2>공개 범위와 재현 방법</h2>
+</div>
+<div class="sec__body">
+<div class="open">
+<div>
+<h3>공개하는 것</h3>
+<ul>
 <li>소스 코드와 테스트</li>
 <li>사람이 쓴 보고서</li>
 <li>군집·시드 수준으로 집계한 결과 표와 그림</li>
 </ul>
 </div>
-<div class="c17">
-<h2 class="c2">공개하지 않는 것</h2>
-<ul class="c16">
+<div>
+<h3>공개하지 않는 것</h3>
+<ul>
 <li>원본 MIMIC 테이블, 전처리된 환자 레코드</li>
 <li>방문별 예측, 학습된 가중치</li>
 <li>논문 PDF, 타 저자 참조 구현 사본</li>
 </ul>
 </div>
-<div class="c17">
-<h2 class="c2">재현 방법과 출처</h2>
-<p class="c3">PhysioNet 약관에 따라 MIMIC-III/IV를 직접 받아 트랙별 README가 지정한 위치에 둡니다. 트랙 02는 Bigdasgit/HI-DR 포크에서 출발했고, 트랙 03~07은 SafeDrug, GAMENet, MICRON의 공개 구현을 참조했습니다.</p>
+<div class="is-wide">
+<h3>재현 방법과 출처</h3>
+<p>MIMIC-III/IV는 PhysioNet 약관에 따라 직접 받아서, 트랙별 README에 적힌 위치에 두면 됩니다. 트랙 02는 Bigdasgit/HI-DR 포크에서 출발했고, 트랙 03~07은 SafeDrug, GAMENet, MICRON의 공개 구현을 참조했습니다.</p>
 </div>
-<div style="flex: 1 1 100%; min-width: 0; background: #F8FFE5; border-radius: 18px; padding: 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
-<div style="display: flex; flex-direction: column; gap: 4px; flex: 1 1 420px; min-width: 0">
-<h2 style="margin: 0; font-size: 22px; line-height: 30px; font-weight: 600; color: #1A1A1A">다음: 모델 서빙</h2>
-<p style="margin: 0; color: #425B00">대학원에서 연구한 모델을 직접 서빙하는 단계까지 구축할 계획입니다.</p>
+<div class="is-wide">
+<h3>다음은 모델 서빙</h3>
+<p>대학원에서 연구한 모델을 직접 서빙하는 단계까지 만들어 볼 계획입니다.</p>
 </div>
-<a href="/" style="padding: 16px 28px; background: #333333; color: #FFFFFF; border-radius: 999px; font-weight: 600; line-height: 20px; text-decoration: none">홈으로 돌아가기</a>
+</div>
+</div>
 </div>
 </section>
+
 </main>
 
+<footer class="contact">
+<div class="wrap">
+<h2>궁금한 점은 메일로 물어봐 주세요.</h2>
+<a class="contact__mail" href="mailto:rlatmddbs02@gmail.com">rlatmddbs02@gmail.com</a>
+<p class="contact__more">
+<a href="/">홈으로 돌아가기</a>
+<a href="https://github.com/seung-oon/drug-recommendation-research">연구 저장소</a>
+</p>
+<div class="contact__foot">
+<span>© 2026 김승윤</span>
+<a href="#top">맨 위로</a>
 </div>
-<script>
-(function(){
-var d=document,h=d.documentElement;h.classList.add('js');
-var ro=d.querySelector('[data-readout]'),base=ro?ro.textContent:'';
-d.querySelectorAll('[data-c]').forEach(function(c,i){
-c.style.transitionDelay=(i*60)+'ms';
-function on(){if(ro)ro.textContent=c.getAttribute('data-c')}
-function off(){if(ro)ro.textContent=base}
-c.addEventListener('mouseenter',on);c.addEventListener('focus',on);c.addEventListener('mouseleave',off);c.addEventListener('blur',off);
-});
-var blocks=d.querySelectorAll('main>section,main>section article,main>section details');
-blocks.forEach(function(b){b.setAttribute('data-rv','')});
-if(!('IntersectionObserver' in window)){blocks.forEach(function(b){b.classList.add('in')});d.querySelectorAll('[data-c]').forEach(function(c){c.classList.add('in')});return}
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
-blocks.forEach(function(b){io.observe(b)});
-var links={};d.querySelectorAll('nav a[href^="#"]').forEach(function(a){links[a.getAttribute('href').slice(1)]=a});
-var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){for(var k in links)links[k].removeAttribute('aria-current');var a=links[e.target.id];if(a)a.setAttribute('aria-current','true')}})},{rootMargin:'-45% 0px -50% 0px'});
-d.querySelectorAll('main>section[id]').forEach(function(x){so.observe(x)});
-})();
-</script>
+</div>
+</footer>
+
 </body>
 </html>
