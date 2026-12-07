@@ -11,21 +11,22 @@
 <meta property="og:image" content="https://seungyoon-portfolio.vercel.app/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@700&family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
 <link rel="stylesheet" href="/styles/site.css">
 </head>
 <body>
 
-<div class="hero page-head" id="top">
+<div class="top-bar" id="top">
 <header class="wrap top">
 <a class="top__name" href="/">김승윤</a>
 <nav class="top__nav" aria-label="주요 메뉴">
 <a href="/">홈으로</a>
-<a href="https://github.com/seung-oon/drug-recommendation-research">연구 저장소</a>
+<a class="btn btn--line" href="https://github.com/seung-oon/drug-recommendation-research">연구 저장소</a>
 </nav>
 </header>
+</div>
+<div class="hero page-head">
 <div class="wrap page-head__in">
 <h1>의약품 추천 모델 재현성 연구</h1>
 <p class="hero__lead">MIMIC-III/IV로 의약품 추천 모델을 다시 돌려 보고, 그 위에서 확장과 검증을 시도한 기록입니다. 논문에 적힌 숫자가 다시 나오는지, 어느 환자군에서나 똑같이 나오는지를 트랙 7개로 나눠 확인했습니다.</p>
@@ -69,7 +70,7 @@
 <p>재현부터 하고, 격차가 보여서 원인 가설을 하나씩 확인하는 중입니다.</p>
 </div>
 <div class="sec__body">
-<ol class="path">
+<ol class="path card">
 <li><span class="path__no">1</span><span><strong>재현</strong><br><span class="small">트랙 02, 04</span></span><span>SafeDrug test Jaccard 0.508~0.515. 원 논문은 0.511입니다.</span></li>
 <li><span class="path__no">2</span><span><strong>격차 발견</strong><br><span class="small">트랙 04</span></span><span>군집 간 Jaccard 격차가 0.061(p 0.003)로 나왔습니다.</span></li>
 <li><span class="path__no">3</span><span><strong>가설 1: 표현 부족</strong><br><span class="small">트랙 05</span></span><span>Jaccard는 0.508에서 0.518로 올랐지만 격차는 그대로였습니다. 기각했습니다.</span></li>
@@ -87,7 +88,7 @@
 </div>
 <div class="sec__body">
 
-<article class="track">
+<article class="track card">
 <span class="track__no">01</span>
 <div>
 <h3>SOTA 리뷰</h3>
@@ -96,7 +97,7 @@
 </div>
 </article>
 
-<article class="track">
+<article class="track card">
 <span class="track__no">02</span>
 <div>
 <h3>HI-DR 재현</h3>
@@ -106,7 +107,7 @@
 </div>
 </article>
 
-<article class="track">
+<article class="track card">
 <span class="track__no">03</span>
 <div>
 <h3>SafeDrug + 장기 기능</h3>
@@ -115,7 +116,7 @@
 </div>
 </article>
 
-<article class="track">
+<article class="track card">
 <span class="track__no">04</span>
 <div>
 <h3>군집별 공정성</h3>
@@ -129,7 +130,7 @@
 </div>
 </article>
 
-<article class="track">
+<article class="track card">
 <span class="track__no">05</span>
 <div>
 <h3>급성 attention</h3>
@@ -139,7 +140,7 @@
 </div>
 </article>
 
-<article class="track">
+<article class="track card">
 <span class="track__no">06</span>
 <div>
 <h3>DDI 제약</h3>
@@ -149,7 +150,7 @@
 </div>
 </article>
 
-<article class="track">
+<article class="track card">
 <span class="track__no">07</span>
 <div>
 <h3>급성/만성 사전검증</h3>
@@ -176,7 +177,7 @@
 </div>
 <div class="sec__body">
 <div class="open">
-<div>
+<div class="card">
 <h3>공개하는 것</h3>
 <ul>
 <li>소스 코드와 테스트</li>
@@ -184,7 +185,7 @@
 <li>군집·시드 수준으로 집계한 결과 표와 그림</li>
 </ul>
 </div>
-<div>
+<div class="card">
 <h3>공개하지 않는 것</h3>
 <ul>
 <li>원본 MIMIC 테이블, 전처리된 환자 레코드</li>
@@ -192,11 +193,11 @@
 <li>논문 PDF, 타 저자 참조 구현 사본</li>
 </ul>
 </div>
-<div class="is-wide">
+<div class="card is-wide">
 <h3>재현 방법과 출처</h3>
 <p>MIMIC-III/IV는 PhysioNet 약관에 따라 직접 받아서, 트랙별 README에 적힌 위치에 두면 됩니다. 트랙 02는 Bigdasgit/HI-DR 포크에서 출발했고, 트랙 03~07은 SafeDrug, GAMENet, MICRON의 공개 구현을 참조했습니다.</p>
 </div>
-<div class="is-wide">
+<div class="card is-wide is-next">
 <h3>다음은 모델 서빙</h3>
 <p>대학원에서 연구한 모델을 직접 서빙하는 단계까지 만들어 볼 계획입니다.</p>
 </div>
@@ -209,12 +210,13 @@
 
 <footer class="contact">
 <div class="wrap">
+<div class="card contact__card">
 <h2>궁금한 점은 메일로 물어봐 주세요.</h2>
-<a class="contact__mail" href="mailto:rlatmddbs02@gmail.com">rlatmddbs02@gmail.com</a>
 <p class="contact__more">
-<a href="/">홈으로 돌아가기</a>
-<a href="https://github.com/seung-oon/drug-recommendation-research">연구 저장소</a>
+<a class="btn contact__mail" href="mailto:rlatmddbs02@gmail.com">rlatmddbs02@gmail.com</a>
+<a class="btn btn--line" href="/">홈으로 돌아가기</a>
 </p>
+</div>
 <div class="contact__foot">
 <span>© 2026 김승윤</span>
 <a href="#top">맨 위로</a>
