@@ -11,14 +11,13 @@
 <meta property="og:image" content="https://seungyoon-portfolio.vercel.app/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@700&family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
 <link rel="stylesheet" href="/styles/site.css">
 </head>
 <body>
 
-<div class="hero" id="top">
+<div class="top-bar" id="top">
 <header class="wrap top">
 <a class="top__name" href="#top">김승윤</a>
 <nav class="top__nav" aria-label="주요 메뉴">
@@ -28,10 +27,12 @@
 <a href="#build">프로젝트</a>
 <a href="#path">이력</a>
 <a href="#contact">연락</a>
-<a href="https://github.com/seung-oon">GitHub</a>
+<a class="btn btn--line" href="https://github.com/seung-oon">GitHub</a>
 </nav>
 </header>
+</div>
 
+<div class="hero">
 <div class="wrap hero__grid">
 <div>
 <h1>논문에 적힌 숫자를 직접 돌려서 확인합니다.</h1>
@@ -39,7 +40,7 @@
 <p class="hero__who small">한성대학교 컴퓨터공학부 4학년이고, 2027년 1학기에 한양대학교 BigDaS Lab(Big Data Science Lab, 김상욱 교수) 석사과정에 입학할 예정입니다. 백엔드는 Spring Boot와 PostGIS로 만들어 왔습니다.</p>
 <div class="hero__links">
 <a class="btn" href="/research.html">연구 자세히 보기</a>
-<a href="#log">실험 기록 읽기</a>
+<a class="btn btn--line" href="#log">실험 기록 읽기</a>
 </div>
 </div>
 
@@ -80,9 +81,10 @@
 <div class="sec__head">
 <h2>의약품 추천 모델 재현성 연구</h2>
 <p>2026년부터 독립연구로 하고 있습니다. 논문 수치가 다시 나오는지, 그 수치가 환자군마다 고르게 나오는지를 봅니다. 일곱 개 트랙으로 나눠 진행했고 연구 저장소 커밋은 148개입니다. MIMIC 원본은 공개할 수 없어서 코드와 집계 결과만 올려 뒀습니다.</p>
-<p class="sec__links"><a href="/research.html">트랙별 상세</a><a href="https://github.com/seung-oon/drug-recommendation-research">저장소</a></p>
+<p class="sec__links"><a class="btn" href="/research.html">트랙별 상세</a><a class="btn btn--line" href="https://github.com/seung-oon/drug-recommendation-research">저장소</a></p>
 </div>
 <div class="sec__body">
+<div class="card tracks-card">
 <table class="tracks">
 <thead><tr><th scope="col">트랙</th><th scope="col">한 일</th><th scope="col">지금까지 나온 것</th></tr></thead>
 <tbody>
@@ -125,6 +127,7 @@
 </table>
 </div>
 </div>
+</div>
 </section>
 
 <section id="log" class="sec wrap">
@@ -135,7 +138,7 @@
 </div>
 <div class="sec__body">
 
-<article class="note">
+<article class="note card">
 <h3>군집 격차는 방문 표현이 부족해서 생기는 걸까</h3>
 <p class="note__meta small">트랙 04, 05 / SafeDrug</p>
 <dl class="note__steps">
@@ -145,7 +148,7 @@
 </dl>
 </article>
 
-<article class="note">
+<article class="note card">
 <h3>드문 증상이 임계값 0.5에서 거의 안 잡힌다</h3>
 <p class="note__meta small">DCC 예선 / 증상 다중 라벨 분류</p>
 <dl class="note__steps">
@@ -155,7 +158,7 @@
 </dl>
 </article>
 
-<article class="note">
+<article class="note card">
 <h3>DDI 페널티가 군집마다 다르게 걸리는가</h3>
 <p class="note__meta small">트랙 06 / SafeDrug / 분석 중</p>
 <dl class="note__steps">
@@ -169,12 +172,12 @@
 </div>
 </section>
 
-<section id="dcc" class="sec wrap">
-<div class="sec__grid">
+<section id="dcc" class="band">
+<div class="wrap sec__grid">
 <div class="sec__head">
 <h2>DCC 2026</h2>
 <p>데이터+AI 크리에이터 캠프입니다. 119 신고 전화 음성으로 증상과 신고자 성별을 분류했습니다. 5명이 한 팀으로 나가 대학부 본선에 올랐습니다.</p>
-<p class="sec__links"><a href="https://github.com/KozzilzzilE/DCC_Problem">저장소</a></p>
+<p class="sec__links"><a class="btn" href="https://github.com/KozzilzzilE/DCC_Problem">저장소</a></p>
 </div>
 <div class="sec__body">
 <p>음성과 전사 데이터로 증상 다중 라벨 분류 성능을 올리는 일을 했고, 신고자 성별 분류는 혼자 구현해서 제출했습니다. 본선 과제는 119 구급 통화 증상 조기예측입니다. 제출한 모델의 Validation 점수는 4-1이 0.5302, 4-2가 0.5042입니다.</p>
@@ -190,7 +193,7 @@
 <div><dd>0.9835</dd><dt>신고자 성별 분류 정확도. Wav2Vec2, 예선, 단독 구현</dt></div>
 <div><dd>본선 진출</dd><dt>DCC 2026 대학부. 과제는 증상 조기예측</dt></div>
 </dl>
-<p class="small">PyTorch, Transformers, Wav2Vec2, pytest를 썼습니다.</p>
+<ul class="chips"><li>PyTorch</li><li>Transformers</li><li>Wav2Vec2</li><li>pytest</li></ul>
 </div>
 </div>
 </section>
@@ -203,22 +206,24 @@
 </div>
 <div class="sec__body">
 
-<article class="proj">
+<article class="proj card">
 <h3>Runify</h3>
 <p class="proj__meta small">2026.08 / 코스 생성 서버 전담</p>
 <p>사용자가 그린 도형을 실제로 뛸 수 있는 러닝 코스로 바꿔 주는 서버입니다. 강남·서초 8×8km 도보망 위에서 계산기하와 그래프 탐색으로 경로를 찾습니다. 만들다 보니 계단처럼 꺾인 코스가 곧은 코스보다 점수를 높게 받고 있었는데, 채점 쪽 오류여서 찾아 고쳤습니다.</p>
-<p class="proj__stack">Spring Boot, Kafka, PostGIS, pgRouting / <a href="https://github.com/KozzilzzilE/Running-Sketch-Server">저장소 Running-Sketch-Server</a></p>
+<ul class="chips"><li>Spring Boot</li><li>Kafka</li><li>PostGIS</li><li>pgRouting</li></ul>
+<a class="proj__link" href="https://github.com/KozzilzzilE/Running-Sketch-Server">저장소 Running-Sketch-Server</a>
 <figure>
 <img src="/images/projects/runify-course.webp" width="920" height="460" alt="같은 4km 요청의 보정 전 코스와 보정 후 코스. 보정 전 코스는 그린 도형을 벗어난 계단 모양이고, 보정 후 코스는 도형 윤곽을 따라간다">
 <figcaption>같은 4km 요청으로 만든 코스입니다. 왼쪽이 보정 전, 오른쪽이 보정 후. 보정 전에는 계단 코스(0.9015)가 곧은 코스(0.784)보다 높게 채점됐고, 보정 뒤 가장 좋은 후보는 0.889입니다. 2026-08-24에 잰 값입니다.</figcaption>
 </figure>
 </article>
 
-<article class="proj">
+<article class="proj card">
 <h3>Safe-walk</h3>
 <p class="proj__meta small">2026.07 / 팀장, 백엔드 / 경기도 공공데이터 공모전</p>
 <p>CCTV, 보안등, 안심벨, 범죄주의구역 데이터를 PostGIS로 설계하고, 한 지점 주변의 시설 수를 세어 보행 안전점수를 내는 API를 만들었습니다.</p>
-<p class="proj__stack">Spring Boot, PostgreSQL, PostGIS / <a href="https://github.com/safe-waalk/BE">저장소 safe-waalk/BE</a></p>
+<ul class="chips"><li>Spring Boot</li><li>PostgreSQL</li><li>PostGIS</li></ul>
+<a class="proj__link" href="https://github.com/safe-waalk/BE">저장소 safe-waalk/BE</a>
 <figure>
 <img src="/images/projects/safewalk-radius.webp" width="1200" height="675" loading="lazy" alt="보행망 지도 위에 한 지점을 중심으로 반경 100m와 150m 원을 그린 그림">
 <figcaption>CCTV와 범죄주의구역은 반경 150m, 보안등과 안심벨은 반경 100m 안에 있는 것을 셉니다.</figcaption>
@@ -226,25 +231,25 @@
 </article>
 
 <div class="minis">
-<article>
+<article class="card">
 <h3>Wayvi (ReelTrip)</h3>
 <p class="small">2026.11 / 3주 해커톤, 본선 진출 / 백엔드</p>
 <p>릴스, 쇼츠, 블로그 링크를 넣으면 Gemini가 분석해 장소 요약 카드를 만들고, 그 장소들을 지도 위 여행 동선으로 이어 줍니다. Gemini 추출, 요약 카드, 여행 계획, 공유 API를 맡았습니다.</p>
-<p class="small">Java 21, Spring Boot 3, MySQL, Gemini API, Cloud Run</p>
+<p class="small minis__stack">Java 21, Spring Boot 3, MySQL, Gemini API, Cloud Run</p>
 <a href="https://github.com/Reeltrip/Backend">저장소</a>
 </article>
-<article>
+<article class="card">
 <h3>ShiftRhythm</h3>
 <p class="small">2026.08 / 백엔드</p>
 <p>교대근무자용 생체리듬 코칭 앱입니다. 근무표 사진을 OCR로 읽어서 일정 초안을 채워 줍니다.</p>
-<p class="small">Google Document AI, MySQL, Redis</p>
+<p class="small minis__stack">Google Document AI, MySQL, Redis</p>
 <a href="https://github.com/2026-1-midtone/Backend">저장소</a>
 </article>
-<article>
+<article class="card">
 <h3>OnRoot AI</h3>
 <p class="small">2026.05 / 백엔드</p>
 <p>자격증 학습 플래너입니다. Q-Net 공공데이터에서 시험 일정을 가져오고, Gemini API가 거기에 맞춰 학습 계획을 짭니다.</p>
-<p class="small">Gemini API, Spring Data JPA, MySQL</p>
+<p class="small minis__stack">Gemini API, Spring Data JPA, MySQL</p>
 <a href="https://github.com/On-root-AI/BE">저장소</a>
 </article>
 </div>
@@ -272,9 +277,9 @@
 
 <h3 class="sub">써 본 기술</h3>
 <dl class="rows">
-<div><dt>AI, ML</dt><dd>Python, PyTorch, Transformers, Wav2Vec2, LangChain, RAG</dd></div>
-<div><dt>Backend</dt><dd>Java, Spring Boot, PostgreSQL, PostGIS, pgRouting, MySQL, Redis, Kafka</dd></div>
-<div><dt>Infra</dt><dd>AWS, GCP, Docker, GitHub Actions</dd></div>
+<div><dt>AI, ML</dt><dd><ul class="chips"><li class="is-dark">Python</li><li class="is-dark">PyTorch</li><li class="is-dark">Transformers</li><li class="is-dark">Wav2Vec2</li><li class="is-dark">LangChain</li><li class="is-dark">RAG</li></ul></dd></div>
+<div><dt>Backend</dt><dd><ul class="chips"><li>Java</li><li>Spring Boot</li><li>PostgreSQL</li><li>PostGIS</li><li>pgRouting</li><li>MySQL</li><li>Redis</li><li>Kafka</li></ul></dd></div>
+<div><dt>Infra</dt><dd><ul class="chips"><li>AWS</li><li>GCP</li><li>Docker</li><li>GitHub Actions</li></ul></dd></div>
 </dl>
 </div>
 </div>
@@ -284,12 +289,14 @@
 
 <footer id="contact" class="contact">
 <div class="wrap">
+<div class="card contact__card">
 <h2>연구나 인턴, 같이 해 볼 일이 있으면 메일 주세요.</h2>
-<a class="contact__mail" href="mailto:rlatmddbs02@gmail.com">rlatmddbs02@gmail.com</a>
 <p class="contact__more">
-<a href="https://github.com/seung-oon">GitHub</a>
-<a href="https://www.linkedin.com/in/%EC%8A%B9%EC%9C%A4-%EA%B9%80-87099041a/">LinkedIn</a>
+<a class="btn contact__mail" href="mailto:rlatmddbs02@gmail.com">rlatmddbs02@gmail.com</a>
+<a class="btn btn--line" href="https://github.com/seung-oon">GitHub</a>
+<a class="btn btn--line" href="https://www.linkedin.com/in/%EC%8A%B9%EC%9C%A4-%EA%B9%80-87099041a/">LinkedIn</a>
 </p>
+</div>
 <div class="contact__foot">
 <span>© 2026 김승윤</span>
 <a href="#top">맨 위로</a>
