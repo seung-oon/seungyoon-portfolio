@@ -210,6 +210,7 @@ body.menu-open .menu{opacity:1;visibility:visible}
     <div class="about__lead">
       <p>한성대학교 컴퓨터공학부 4학년 김승윤입니다. 2027년 3월 한양대학교 BigDaS Lab(김상욱 교수) 석사과정에 입학합니다.</p>
       <p>지금까지는 의약품 추천 모델을 직접 재현하고, 모델이 어떤 환자에게서 틀리는지 확인해 왔습니다. 석사에서는 생존율 예측 같은 시계열 예측으로 넓힐 계획입니다.</p>
+      <p>의약품 추천 모델 SafeDrug, GAMENet, MICRON, HI-DR 재현 4개, Spring Boot와 PostGIS 서버 5개.</p>
       <p style="margin-top:1.4em"><a class="lnk" href="#work">→ see my projects</a></p>
     </div>
     <h3>Path</h3>
@@ -259,10 +260,10 @@ body.menu-open .menu{opacity:1;visibility:visible}
 (function(){
   /* 프로젝트 데이터: 글과 수치는 기존 포트폴리오 그대로. color(패널 색)와 on(패널 위 글자색)은 이 버전에서 새로 정한 값. */
   var W=[
-   {id:'research',name:'safedrug audit',sub:'reproducibility',cat:'Research',color:'#5466e8',on:'#fff',title:'<span>의약품 추천 모델 재현성 연구</span>',plain:'의약품 추천 모델 재현성 연구',
-    meta:[['Category','Research<br>독립연구'],['Year','2026 – 현재'],['Stack','Python, PyTorch'],['Data','MIMIC-III / IV']],
-    body:'<p>의약품 추천 모델의 논문 수치가 다시 나오는지, 모든 환자에게 고르게 나오는지 확인하는 독립연구. 2026년부터 진행 중.</p><p>「약물 추천 모델 SafeDrug의 DDI 제약 감사」, 정보처리학회논문지 투고 예정.</p>'+
-     '<ul class="facts"><li><span>논문 수치 재현. SafeDrug(IJCAI\'21)를 시드 4개로 다시 학습, 논문 값 0.511과 같은 수준.</span><span>0.508~0.515</span></li><li><span>환자군마다 다른 정확도. 방문을 진단 텍스트로 10개 군으로 나눴을 때 범위 0.467~0.541, 보정 후 격차(p 0.003). 현재 원인 분석 중.</span><span>0.061</span></li><li><span>단순한 기준선이 모델을 앞선 사례. MIMIC-IV에서 kNN과 직전 처방 기준선이 SafeDrug, GAMENet, MICRON(0.440~0.449)보다 우위.</span><span>0.494</span></li></ul>'+
+   {id:'research',name:'drug recommendation',sub:'reproducibility',cat:'Research',color:'#5466e8',on:'#fff',title:'<span>의약품 추천 모델 재현성 연구</span>',plain:'의약품 추천 모델 재현성 연구',
+    meta:[['Category','Research<br>독립연구'],['Year','2026 – 현재'],['Models','SafeDrug, GAMENet, MICRON, HI-DR'],['Stack','Python, PyTorch'],['Data','MIMIC-III / IV']],
+    body:'<p>의약품 추천 모델의 논문 수치가 다시 나오는지, 모든 환자에게 고르게 나오는지 확인하는 독립연구. 2026년부터 진행 중. SafeDrug, GAMENet, MICRON, HI-DR 재현 4개.</p><p>「약물 추천 모델 SafeDrug의 DDI 제약 감사」, 정보처리학회논문지 투고 예정.</p>'+
+     '<ul class="facts"><li><span>논문 수치 재현. SafeDrug(IJCAI\'21)를 시드 4개로 다시 학습, 논문 값 0.511과 같은 수준.</span><span>0.508~0.515</span></li><li><span>환자군마다 다른 정확도. 방문을 진단 텍스트로 10개 군으로 나눴을 때 범위 0.467~0.541, 보정 후 격차(p 0.003). 현재 원인 분석 중.</span><span>0.061</span></li><li><span>단순한 기준선이 모델을 앞선 사례. MIMIC-IV에서 kNN과 직전 처방 기준선이 SafeDrug, GAMENet, MICRON(0.440~0.449)보다 우위.</span><span>0.494</span></li><li><span>HI-DR(AAAI\'25) 재현. 공개 구현을 다시 돌려 논문 수치 재현 여부 확인.</span><span>시드 5개</span></li></ul>'+
      '<div class="plot" role="img" aria-label="환자군 10개의 정확도. 최저 0.467, 최고 0.541, 논문 값 0.511"><div class="plot__line"><u style="left:61%"><span>논문 0.511</span></u><i class="end" style="left:17%"></i><i style="left:21%"></i><i style="left:43%"></i><i style="left:49%"></i><i style="left:58%"></i><i style="left:68%"></i><i style="left:74%"></i><i style="left:76%"></i><i class="end" style="left:91%"></i></div><div class="plot__axis"><span>0.45</span><span>0.50</span><span>0.55</span></div></div><p class="cap">SafeDrug를 재현한 뒤 환자를 10개 군으로 나눠 잰 정확도(test Jaccard). 최고값 0.541은 두 군이 같음.</p>',
     links:[['연구 자세히 보기','/research.html'],['저장소','https://github.com/seung-oon/drug-recommendation-research']]},
    {id:'dcc',name:'dcc 2026',sub:'장려상',cat:'Award',color:'#e2413b',on:'#fff',title:'DCC 2026 <span>장려상</span>',plain:'DCC 2026 장려상',
