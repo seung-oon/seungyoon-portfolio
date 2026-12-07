@@ -4,564 +4,248 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>김승윤 · ML 연구 포트폴리오</title>
-<meta name="description" content="의약품 추천 모델을 재현하고 환자군별 성능 격차를 검증합니다. SafeDrug 재현, 군집별 공정성, DCC 2026 본선, 공간 DB 백엔드 작업을 모았습니다.">
+<meta name="description" content="의료 데이터로 의약품 추천과 시계열 예측을 연구합니다. 한양대학교 BigDaS Lab 석사 입학 예정, DCC 2026 장려상. 추천 모델 재현 연구와 백엔드 프로젝트를 모았습니다.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="김승윤 · ML 연구 포트폴리오">
-<meta property="og:description" content="의약품 추천 모델을 재현하고 환자군별 성능 격차를 검증합니다. SafeDrug 재현, 군집별 공정성, DCC 2026 본선, 공간 DB 백엔드 작업을 모았습니다.">
+<meta property="og:description" content="의료 데이터로 의약품 추천과 시계열 예측을 연구합니다. 한양대학교 BigDaS Lab 석사 입학 예정, DCC 2026 장려상. 추천 모델 재현 연구와 백엔드 프로젝트를 모았습니다.">
 <meta property="og:image" content="https://seungyoon-portfolio.vercel.app/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&display=swap">
-<style>
-html{scroll-behavior:smooth}
-body{margin:0;background:#FAFAFA;word-break:keep-all;overflow-wrap:break-word}
-a{color:#1A1A1A}a:hover{color:#4D4D4D}
-a:focus-visible,summary:focus-visible{outline:2px solid #1A1A1A;outline-offset:3px}
-summary::-webkit-details-marker{display:none}
-header{position:sticky;top:0;z-index:10;background:rgba(250,250,250,.88);box-shadow:0 0 0 100vmax rgba(250,250,250,.88);clip-path:inset(0 -100vmax);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-nav a[aria-current]{color:#1A1A1A!important;font-weight:600;box-shadow:inset 0 -2px 0 #1A1A1A}
-[data-c]{cursor:pointer;outline:none}
-[data-c]:hover span:nth-child(2),[data-c]:focus-visible span:nth-child(2){box-shadow:0 0 0 5px rgba(198,255,0,.35)}
-html.js [data-rv]{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
-html.js [data-rv].in{opacity:1;transform:none}
-html.js [data-c]{opacity:0;transform:translateY(12px);transition:opacity .5s ease,transform .5s ease}
-html.js .in [data-c],html.js [data-c].in{opacity:1;transform:none}
-section[id]{scroll-margin-top:80px}
-.c1{padding:8px 16px;background:#F2F2F2;border-radius:999px;font-size:14px;line-height:20px}
-.c2{display:flex;flex-direction:column;gap:8px}
-.c3{position:relative;height:160px}
-.c4{font-family:'Anton', 'Pretendard', sans-serif;letter-spacing:0;font-size:24px;line-height:32px;color:#666666;flex:0 0 40px}
-.c5{font-size:14px;line-height:22px;color:#4D4D4D}
-.c6{font-size:14px;line-height:20px;font-weight:600;color:#666666}
-.c7{margin:0;color:#4D4D4D}
-.c8{font-size:14px;line-height:20px;color:#666666}
-.c9{display:flex;flex-wrap:wrap;gap:8px}
-.c10{font-size:14px;line-height:20px;color:#4D4D4D}
-.c11{flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:2px}
-.c12{font-size:18px;line-height:26px;font-weight:600}
-.c13{flex:0 0 120px;font-size:14px;line-height:24px;color:#666666}
-.c14{padding:10px 16px;text-decoration:none;color:#4D4D4D}
-.c15{display:flex;gap:24px;padding:16px 0;border-top:1px solid #EBEBEB}
-.c16{padding:8px 16px;background:#1A1A1A;color:#FFFFFF;border-radius:999px;font-size:14px;line-height:20px}
-.c17{font-size:14px;line-height:20px;color:#B3B3B3}
-.c18{font-size:14px;line-height:20px;font-weight:600;color:#425B00}
-.c19{margin:0;font-size:40px;line-height:52px;font-weight:700}
-.c20{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;padding:20px 28px;border-bottom:1px solid #EBEBEB}
-.c21{margin:0;font-size:22px;line-height:30px;font-weight:600}
-.c22{background:#FFFFFF;border:1px solid #EBEBEB;border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:4px}
-.c23{flex:0 1 300px;font-size:14px;line-height:20px;font-weight:600}
-.c24{padding:8px 16px;background:#2E3127;border-radius:999px;font-size:14px;line-height:20px}
-.c25{font-family:'Anton', 'Pretendard', sans-serif;letter-spacing:0;font-size:40px;line-height:48px}
-.c26{display:flex;flex-direction:column;gap:12px;max-width:720px}
-.c27{margin:0;font-size:18px;line-height:28px;color:#4D4D4D}
-.c28{flex:0 1 300px;font-size:14px;line-height:20px;color:#4D4D4D}
-.c29{border-top:1px solid #1A1A1A;padding:24px 0}
-.c30{cursor:pointer;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 24px;list-style:none}
-.c31{flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:4px}
-.c32{font-size:22px;line-height:30px;font-weight:600}
-.c33{flex:0 1 360px;font-size:16px;line-height:24px;font-weight:600}
-.c34{flex:0 0 auto;font-size:14px;line-height:24px;color:#4D4D4D;text-decoration:underline}
-.c35{display:grid;grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));gap:24px;padding:24px 0 0 64px}
-.c36{margin:0;color:#1A1A1A;font-weight:600}
-.c37{background:#FFFFFF;border:1px solid #EBEBEB;border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:12px}
-.c38{font-weight:600;padding:10px 0;margin-top:auto}
-.c39{padding:20px 0;border-top:1px solid #EBEBEB;display:flex;flex-direction:column;gap:12px}
-.c40{margin:0;font-size:18px;line-height:26px;font-weight:600}
-.c41{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
-.c42{font-size:14px;line-height:20px;font-weight:600;color:#C6FF00}
-.c43{display:grid;grid-template-columns:repeat(auto-fit, minmax(150px, 1fr));gap:12px}
-.c44{display:flex;flex-direction:column;gap:2px}
-.c45{max-width:1200px;margin:0 auto;padding:72px 40px;box-sizing:border-box;display:flex;flex-direction:column;gap:40px}
-.c46{display:flex;flex-wrap:wrap;gap:12px}
-.c47{display:flex;align-items:center;gap:16px}
-.c48{flex:1 1 0;height:12px;background:#3A3D33;border-radius:999px}
-.c49{background:#23251F;border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:4px}
-.c50{margin:0;font-size:28px;line-height:40px;font-weight:700}
-.c51{margin:0;color:#4D4D4D;font-size:18px;line-height:28px}
-.c52{font-weight:600;padding:10px 0}
-.c53{flex:1 1 400px;min-width:0;margin:0;display:flex;flex-direction:column;gap:12px;justify-content:center}
-.c54{width:100%;height:auto;border-radius:12px;border:1px solid #EBEBEB}
-.c55{padding:19px 28px;background:#FFFFFF;border:1px solid #EBEBEB;border-radius:999px;font-weight:600;line-height:20px;text-decoration:none}
-@media (max-width:720px){header{position:static;box-shadow:none;clip-path:none}}
-@media (prefers-reduced-motion:reduce){html.js [data-rv],html.js [data-c]{opacity:1;transform:none;transition:none}}
-@media (max-width:720px){
-h1{font-size:36px!important;line-height:46px!important}
-h2{font-size:26px!important;line-height:36px!important}
-main>section,header,footer>div,#dcc>div{padding-left:20px!important;padding-right:20px!important}
-[data-m="hide"]{display:none!important}
-[data-m="flush"]{padding-left:0!important}
-[data-m="pad"]{padding:28px 24px!important}
-}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style>
+<link rel="stylesheet" href="/styles/site.css">
 </head>
 <body>
-<div style="background: #FAFAFA; color: #1A1A1A; font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, 'Apple SD Gothic Neo', sans-serif; letter-spacing: -0.025em; font-size: 16px; line-height: 24px">
 
-<header style="max-width: 1200px; margin: 0 auto; padding: 24px 40px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
-<a href="#top" style="font-size: 18px; line-height: 26px; font-weight: 700; text-decoration: none">Seungyoon Kim</a>
-<nav aria-label="주요 메뉴" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
-<a href="#research" class="c14">연구</a>
-<a href="#log" class="c14">실험 기록</a>
-<a href="#dcc" class="c14">대회</a>
-<a href="#build" class="c14">엔지니어링</a>
-<a href="#path" class="c14">해 온 일</a>
-<a href="#contact" class="c14">연락</a>
-<a href="https://github.com/seung-oon" style="padding: 10px 20px; text-decoration: none; font-weight: 600; border: 1px solid #EBEBEB; background: #FFFFFF; border-radius: 999px">GitHub</a>
+<div class="top-bar" id="top">
+<header class="wrap top">
+<a class="top__name" href="#top">김승윤</a>
+<nav class="top__nav" aria-label="주요 메뉴">
+<a href="#research">연구</a>
+<a href="#dcc">수상</a>
+<a href="#build">프로젝트</a>
+<a href="#path">이력</a>
+<a href="#contact">연락</a>
+<a class="btn btn--line" href="https://github.com/seung-oon">GitHub</a>
 </nav>
 </header>
-
-<main id="top">
-
-<section style="max-width: 1200px; margin: 0 auto; padding: 56px 40px 40px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: stretch; gap: 48px">
-<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 24px; justify-content: center">
-<div class="c9">
-<span style="padding: 8px 16px; background: #D3FF4D; border-radius: 999px; font-size: 14px; line-height: 20px; font-weight: 600">ML 연구 · 추천 모델 재현과 평가</span>
-<span style="padding: 8px 16px; background: #FFFFFF; border: 1px solid #EBEBEB; border-radius: 999px; font-size: 14px; line-height: 20px; color: #4D4D4D">한성대학교 컴퓨터공학부 4학년</span>
 </div>
-<h1 style="margin: 0; font-size: 60px; line-height: 76px; font-weight: 700">추천 모델을 재현하고, 어디서 틀리는지 검증합니다.</h1>
-<p style="margin: 0; font-size: 20px; line-height: 32px; color: #4D4D4D; max-width: 600px">MIMIC-III/IV로 SafeDrug, GAMENet, MICRON, HI-DR을 다시 돌려 논문 수치가 나오는지 확인합니다. 진단 텍스트로 방문을 군집화해 환자군별 성능 차이도 검정합니다. 백엔드는 Spring Boot와 PostGIS로 만들어 왔습니다.</p>
-<p style="margin: 0; font-size: 14px; line-height: 20px; color: #666666">김승윤 · 한양대학교 BigDaS Lab (Big Data Science Lab, 김상욱 교수) 2027년 1학기 석사 입학 예정</p>
-<div class="c41">
-<a href="/research.html" style="padding: 20px 32px; background: #333333; color: #FFFFFF; border-radius: 999px; font-weight: 600; line-height: 20px; text-decoration: none">연구 보기</a>
-<a href="#log" style="padding: 19px 32px; background: #FFFFFF; border: 1px solid #EBEBEB; border-radius: 999px; font-weight: 600; line-height: 20px; text-decoration: none">실험 기록 읽기</a>
+
+<div class="hero">
+<div class="wrap hero__grid">
+<div>
+<h1>의료 데이터로 의약품 추천과 시계열 예측을 연구합니다.</h1>
+<p class="hero__lead">한성대학교 컴퓨터공학부 4학년 김승윤입니다. 2027년 3월 한양대학교 BigDaS Lab(김상욱 교수) 석사과정에 입학합니다.</p>
+<p class="hero__lead hero__lead--next">지금까지는 의약품 추천 모델을 직접 재현하고, 모델이 어떤 환자에게서 틀리는지 확인해 왔습니다. 석사에서는 생존율 예측 같은 시계열 예측으로 넓힐 계획입니다.</p>
+<div class="hero__links">
+<a class="btn" href="#research">연구 보기</a>
+<a class="btn btn--line" href="mailto:rlatmddbs02@gmail.com">메일 보내기</a>
 </div>
 </div>
 
-<div style="flex: 1 1 440px; min-width: 0; background: #1A1A1A; color: #FFFFFF; border-radius: 24px; padding: 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
-<div class="c2">
-<span class="c42">트랙 04 · SafeDrug (IJCAI'21) 재현과 군집화</span>
-<h2 class="c21">논문 수치는 재현됐고, 환자군 간 격차를 확인했습니다</h2>
-</div>
-<div role="group" aria-label="군집 10개의 test Jaccard를 낮은 순으로 찍은 점 그림. 가장 낮은 군집 0.467, 가장 높은 군집 0.541, 원 논문 값 0.511" style="background: #23251F; border-radius: 20px; padding: 20px 16px 16px; display: flex; flex-direction: column; gap: 12px">
-<div style="position: relative">
-<span style="position: absolute; left: 0; right: 0; bottom: 54.0%; border-top: 1px dashed #B3B3B3"></span>
-<div style="position: relative; display: grid; grid-template-columns: repeat(10, minmax(0, 1fr))">
-<div tabindex="0" data-c="군집 평균 0.467 · 95% 신뢰구간 0.440~0.493 · 방문 99건" aria-label="군집 평균 0.467 · 95% 신뢰구간 0.440~0.493 · 방문 99건" class="c3"><span style="position: absolute; left: 50%; width: 2px; margin-left: -1px; bottom: 6.9%; height: 35.0%; background: #808080"></span><span style="position: absolute; left: 50%; width: 12px; height: 12px; margin-left: -6px; bottom: calc(24.6% - 6px); border-radius: 999px; background: #C6FF00"></span><span style="position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(41.9% + 6px); font-size: 13px; line-height: 16px; font-weight: 600; color: #C6FF00; white-space: nowrap">0.467</span></div>
-<div tabindex="0" data-c="군집 평균 0.471 · 95% 신뢰구간 0.452~0.491 · 방문 132건" aria-label="군집 평균 0.471 · 95% 신뢰구간 0.452~0.491 · 방문 132건" class="c3"><span style="position: absolute; left: 50%; width: 2px; margin-left: -1px; bottom: 14.5%; height: 26.4%; background: #808080"></span><span style="position: absolute; left: 50%; width: 12px; height: 12px; margin-left: -6px; bottom: calc(27.3% - 6px); border-radius: 999px; background: #FFFFFF"></span></div>
-<div tabindex="0" data-c="군집 평균 0.493 · 95% 신뢰구간 0.478~0.507 · 방문 240건" aria-label="군집 평균 0.493 · 95% 신뢰구간 0.478~0.507 · 방문 240건" class="c3"><span style="position: absolute; left: 50%; width: 2px; margin-left: -1px; bottom: 31.9%; height: 19.2%; background: #808080"></span><span style="position: absolute; left: 50%; width: 12px; height: 12px; margin-left: -6px; bottom: calc(42.1% - 6px); border-radius: 999px; background: #FFFFFF"></span></div>
-<div tabindex="0" data-c="군집 평균 0.499 · 95% 신뢰구간 0.486~0.511 · 방문 239건" aria-label="군집 평균 0.499 · 95% 신뢰구간 0.486~0.511 · 방문 239건" class="c3"><span style="position: absolute; left: 50%; width: 2px; margin-left: -1px; bottom: 37.3%; height: 17.0%; background: #808080"></span><span style="position: absolute; left: 50%; width: 12px; height: 12px; margin-left: -6px; bottom: calc(46.0% - 6px); border-radius: 999px; background: #FFFFFF"></span></div>
-<div tabindex="0" data-c="군집 평균 0.508 · 95% 신뢰구간 0.485~0.530 · 방문 137건" aria-label="군집 평균 0.508 · 95% 신뢰구간 0.485~0.530 · 방문 137건" class="c3"><span style="position: absolute; left: 50%; width: 2px; margin-left: -1px; bottom: 36.9%; height: 30.1%; background: #808080"></span><span style="position: absolute; left: 50%; width: 12px; height: 12px; margin-left: -6px; bottom: calc(52.0% - 6px); border-radius: 999px; background: #FFFFFF"></span></div>
-<div tabindex="0" data-c="군집 평균 0.518 · 95% 신뢰구간 0.508~0.528 · 방문 499건" aria-label="군집 평균 0.518 · 95% 신뢰구간 0.508~0.528 · 방문 499건" class="c3"><span style="position: absolute; left: 50%; width: 2px; margin-left: -1px; bottom: 52.3%; height: 13.2%; background: #808080"></span><span style="position: absolute; left: 50%; width: 12px; height: 12px; margin-left: -6px; bottom: calc(58.9% - 6px); border-radius: 999px; background: #FFFFFF"></span></div>
-<div tabindex="0" data-c="군집 평균 0.524 · 95% 신뢰구간 0.512~0.535 · 방문 345건" aria-label="군집 평균 0.524 · 95% 신뢰구간 0.512~0.535 · 방문 345건" class="c3"><span style="position: absolute; left: 50%; width: 2px; margin-left: -1px; bottom: 54.8%; height: 14.9%; background: #808080"></span><span style="position: absolute; left: 50%; width: 12px; height: 12px; margin-left: -6px; bottom: calc(62.4% - 6px); border-radius: 999px; background: #FFFFFF"></span></div>
-<div tabindex="0" data-c="군집 평균 0.526 · 95% 신뢰구간 0.496~0.556 · 방문 89건" aria-label="군집 평균 0.526 · 95% 신뢰구간 0.496~0.556 · 방문 89건" class="c3"><span style="position: absolute; left: 50%; width: 2px; margin-left: -1px; bottom: 43.9%; height: 40.4%; background: #808080"></span><span style="position: absolute; left: 50%; width: 12px; height: 12px; margin-left: -6px; bottom: calc(64.1% - 6px); border-radius: 999px; background: #FFFFFF"></span></div>
-<div tabindex="0" data-c="군집 평균 0.541 · 95% 신뢰구간 0.527~0.555 · 방문 239건" aria-label="군집 평균 0.541 · 95% 신뢰구간 0.527~0.555 · 방문 239건" class="c3"><span style="position: absolute; left: 50%; width: 2px; margin-left: -1px; bottom: 64.4%; height: 18.8%; background: #808080"></span><span style="position: absolute; left: 50%; width: 12px; height: 12px; margin-left: -6px; bottom: calc(73.9% - 6px); border-radius: 999px; background: #FFFFFF"></span></div>
-<div tabindex="0" data-c="군집 평균 0.541 · 95% 신뢰구간 0.521~0.560 · 방문 171건" aria-label="군집 평균 0.541 · 95% 신뢰구간 0.521~0.560 · 방문 171건" class="c3"><span style="position: absolute; left: 50%; width: 2px; margin-left: -1px; bottom: 61.0%; height: 25.5%; background: #808080"></span><span style="position: absolute; left: 50%; width: 12px; height: 12px; margin-left: -6px; bottom: calc(73.9% - 6px); border-radius: 999px; background: #C6FF00"></span><span style="position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(86.5% + 6px); font-size: 13px; line-height: 16px; font-weight: 600; color: #C6FF00; white-space: nowrap">0.541</span></div>
-</div>
-</div>
-<p data-readout="" aria-live="polite" style="margin: 0; min-height: 20px; font-size: 14px; line-height: 20px; font-weight: 600; color: #FFFFFF">점에 마우스를 올리면 군집별 값이 보입니다.</p>
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; font-size: 13px; line-height: 18px; color: #B3B3B3">
-<span>군집 10개 · 낮은 순 · 선은 95% 신뢰구간</span>
-<span>점선: 원 논문 0.511</span>
+<figure class="plot">
+<h2 class="plot__title">같은 모델, 환자군마다 다른 정확도</h2>
+<div class="plot__area" role="group" aria-label="환자군 10개의 정확도(test Jaccard)를 낮은 순으로 찍은 점 그림. 가장 낮은 환자군 0.467, 가장 높은 환자군 0.541, 논문 값 0.511">
+<span class="plot__tick" style="bottom: 18.75%"><i>0.45</i></span>
+<span class="plot__tick" style="bottom: 50.00%"><i>0.50</i></span>
+<span class="plot__tick" style="bottom: 81.25%"><i>0.55</i></span>
+<span class="plot__ref" style="bottom: 56.88%"><i>논문 0.511</i></span>
+<div class="plot__cols">
+<div class="pt is-end" tabindex="0" data-c="환자군 평균 0.467, 95% 신뢰구간 0.440~0.493, 방문 99건" aria-label="환자군 평균 0.467, 95% 신뢰구간 0.440~0.493, 방문 99건" style="--m: 29.38%; --lo: 12.50%; --hi: 45.63%; --i: 0"><span class="pt__ci"></span><span class="pt__dot"></span><span class="pt__val">0.467</span></div>
+<div class="pt" tabindex="0" data-c="환자군 평균 0.471, 95% 신뢰구간 0.452~0.491, 방문 132건" aria-label="환자군 평균 0.471, 95% 신뢰구간 0.452~0.491, 방문 132건" style="--m: 31.87%; --lo: 20.00%; --hi: 44.38%; --i: 1"><span class="pt__ci"></span><span class="pt__dot"></span><span class="pt__val">0.471</span></div>
+<div class="pt" tabindex="0" data-c="환자군 평균 0.493, 95% 신뢰구간 0.478~0.507, 방문 240건" aria-label="환자군 평균 0.493, 95% 신뢰구간 0.478~0.507, 방문 240건" style="--m: 45.63%; --lo: 36.25%; --hi: 54.38%; --i: 2"><span class="pt__ci"></span><span class="pt__dot"></span><span class="pt__val">0.493</span></div>
+<div class="pt" tabindex="0" data-c="환자군 평균 0.499, 95% 신뢰구간 0.486~0.511, 방문 239건" aria-label="환자군 평균 0.499, 95% 신뢰구간 0.486~0.511, 방문 239건" style="--m: 49.38%; --lo: 41.25%; --hi: 56.88%; --i: 3"><span class="pt__ci"></span><span class="pt__dot"></span><span class="pt__val">0.499</span></div>
+<div class="pt" tabindex="0" data-c="환자군 평균 0.508, 95% 신뢰구간 0.485~0.530, 방문 137건" aria-label="환자군 평균 0.508, 95% 신뢰구간 0.485~0.530, 방문 137건" style="--m: 55.00%; --lo: 40.63%; --hi: 68.75%; --i: 4"><span class="pt__ci"></span><span class="pt__dot"></span><span class="pt__val">0.508</span></div>
+<div class="pt" tabindex="0" data-c="환자군 평균 0.518, 95% 신뢰구간 0.508~0.528, 방문 499건" aria-label="환자군 평균 0.518, 95% 신뢰구간 0.508~0.528, 방문 499건" style="--m: 61.25%; --lo: 55.00%; --hi: 67.50%; --i: 5"><span class="pt__ci"></span><span class="pt__dot"></span><span class="pt__val">0.518</span></div>
+<div class="pt" tabindex="0" data-c="환자군 평균 0.524, 95% 신뢰구간 0.512~0.535, 방문 345건" aria-label="환자군 평균 0.524, 95% 신뢰구간 0.512~0.535, 방문 345건" style="--m: 65.00%; --lo: 57.50%; --hi: 71.88%; --i: 6"><span class="pt__ci"></span><span class="pt__dot"></span><span class="pt__val">0.524</span></div>
+<div class="pt" tabindex="0" data-c="환자군 평균 0.526, 95% 신뢰구간 0.496~0.556, 방문 89건" aria-label="환자군 평균 0.526, 95% 신뢰구간 0.496~0.556, 방문 89건" style="--m: 66.25%; --lo: 47.50%; --hi: 85.00%; --i: 7"><span class="pt__ci"></span><span class="pt__dot"></span><span class="pt__val">0.526</span></div>
+<div class="pt" tabindex="0" data-c="환자군 평균 0.541, 95% 신뢰구간 0.527~0.555, 방문 239건" aria-label="환자군 평균 0.541, 95% 신뢰구간 0.527~0.555, 방문 239건" style="--m: 75.63%; --lo: 66.88%; --hi: 84.38%; --i: 8"><span class="pt__ci"></span><span class="pt__dot"></span><span class="pt__val">0.541</span></div>
+<div class="pt is-end" tabindex="0" data-c="환자군 평균 0.541, 95% 신뢰구간 0.521~0.560, 방문 171건" aria-label="환자군 평균 0.541, 95% 신뢰구간 0.521~0.560, 방문 171건" style="--m: 75.63%; --lo: 63.13%; --hi: 87.50%; --i: 9"><span class="pt__ci"></span><span class="pt__dot"></span><span class="pt__val">0.541</span></div>
 </div>
 </div>
-<div class="c43">
-<div class="c44">
-<span style="font-family: 'Anton', 'Pretendard', sans-serif; letter-spacing: 0; font-size: 32px; line-height: 40px; color: #FFFFFF; white-space: nowrap">0.508~0.515</span>
-<span class="c17">재현 test Jaccard · 시드 0~3</span>
+<p class="plot__read" data-readout aria-live="polite">점에 마우스를 올리거나 점을 누르면 환자군별 값 표시</p>
+<figcaption class="plot__cap">의약품 추천 모델 SafeDrug를 재현한 뒤 환자를 10개 군으로 나눠 잰 정확도(test Jaccard). 점선은 논문 값.</figcaption>
+<dl class="plot__keys">
+<div><dd>0.508~0.515</dd><dt>재현한 정확도 (논문 0.511)</dt></div>
+<div><dd>0.061</dd><dt>환자군 간 격차 (p 0.003)</dt></div>
+</dl>
+</figure>
 </div>
-<div class="c44">
-<span style="font-family: 'Anton', 'Pretendard', sans-serif; letter-spacing: 0; font-size: 32px; line-height: 40px; color: #C6FF00">0.061</span>
-<span class="c17">보정 후 군집 간 격차 · p 0.003</span>
 </div>
-</div>
-<p style="margin: 0; font-size: 13px; line-height: 20px; color: #B3B3B3">MIMIC-III 6,350명 / 15,032방문. 진단 텍스트로 방문을 군집화했습니다(k=10, 4시드 풀링). 보정 전 격차는 0.074입니다.</p>
-</div>
+
+<main>
+
+<section class="wrap" aria-label="한눈에 보기">
+<dl class="glance">
+<div class="card"><dd>석사 입학 예정</dd><dt>한양대학교 BigDaS Lab, 2027년 3월</dt></div>
+<div class="card"><dd>논문 투고 예정</dd><dt>「약물 추천 모델 SafeDrug의 DDI 제약 감사」, 정보처리학회논문지</dt></div>
+<div class="card"><dd>장려상 2건</dd><dt>DCC 2026(한국지능정보사회진흥원장상), 한성인 프레젠테이션 대회</dt></div>
+<div class="card"><dd>모델 재현 4개, 서버 5개</dd><dt>SafeDrug, GAMENet, MICRON, HI-DR 재현. Spring Boot, PostGIS 서버</dt></div>
+</dl>
 </section>
 
-<section aria-label="요약 수치" style="max-width: 1200px; margin: 0 auto; padding: 0 40px 72px; box-sizing: border-box">
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px">
-<div class="c22">
-<span class="c25">7</span>
-<span class="c10">연구 트랙 · 재현, 공정성, DDI 제약</span>
+<section id="research" class="sec wrap">
+<div class="sec__grid">
+<div class="sec__head">
+<h2>연구</h2>
+<p>의약품 추천 모델의 논문 수치가 다시 나오는지, 모든 환자에게 고르게 나오는지 확인하는 독립연구. 2026년부터 진행 중.</p>
+<p class="sec__links"><a class="btn" href="/research.html">연구 자세히 보기</a><a class="btn btn--line" href="https://github.com/seung-oon/drug-recommendation-research">저장소</a></p>
 </div>
-<div class="c22">
-<span class="c25">148</span>
-<span class="c10">커밋 · 연구 저장소 누적</span>
-</div>
-<div class="c22">
-<span class="c25">0.9835</span>
-<span class="c10">Wav2Vec2 성별 분류 정확도 · DCC 예선</span>
-</div>
-<div class="c22">
-<span style="font-size: 28px; line-height: 48px; font-weight: 700">본선 진출</span>
-<span class="c10">DCC 2026 대학부 · Wayvi</span>
-</div>
-</div>
-</section>
-
-<section id="research" class="c45">
-<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px">
-<div class="c26">
-<span class="c18">01 연구 · 2026 – 진행 중 · 독립연구</span>
-<h2 class="c19">의약품 추천 모델 재현성 연구</h2>
-<p class="c27">논문 수치가 재현되는지, 환자군마다 성능이 같은지를 7개 트랙으로 확인합니다. 원본 MIMIC 데이터는 비공개이고 코드와 집계 결과만 공개합니다.</p>
-</div>
-<div class="c46">
-<a href="/research.html" style="padding: 16px 28px; background: #333333; color: #FFFFFF; border-radius: 999px; font-weight: 600; line-height: 20px; text-decoration: none">트랙별 상세</a>
-<a href="https://github.com/seung-oon/drug-recommendation-research" style="padding: 15px 28px; background: #FFFFFF; border: 1px solid #EBEBEB; border-radius: 999px; font-weight: 600; line-height: 20px; text-decoration: none">저장소</a>
-</div>
-</div>
-
-<ol style="list-style: none; margin: 0; padding: 0; background: #FFFFFF; border: 1px solid #EBEBEB; border-radius: 18px; overflow: hidden">
-<li class="c20">
-<span class="c4">01</span>
-<div class="c11">
-<span class="c12">SOTA 리뷰</span>
-<span data-m="hide" class="c5">MR-DTR(WWW'25), CausalMed(CIKM'24), SubRec(NeurIPS'25) 정독과 데이터·전처리 비교</span>
-</div>
-<span class="c28">문서 5편</span>
+<div class="sec__body">
+<ol class="finds card">
+<li>
+<h3>논문 수치 재현</h3>
+<p>SafeDrug(IJCAI'21)를 시드 4개로 다시 학습. 정확도 0.508~0.515로 논문 값 0.511과 같은 수준.</p>
 </li>
-<li class="c20">
-<span class="c4">02</span>
-<div class="c11">
-<span class="c12">HI-DR 재현</span>
-<span data-m="hide" class="c5">HI-DR(AAAI'25)을 5개 시드로 재현</span>
-</div>
-<span class="c28">5-seed 실험 완료</span>
+<li class="is-main">
+<h3>환자군마다 다른 정확도</h3>
+<p>방문을 진단 텍스트로 10개 군으로 나눴을 때 정확도 범위 0.467~0.541. 보정 후 격차 0.061(p 0.003). 현재 원인 분석 중.</p>
 </li>
-<li class="c20">
-<span class="c4">03</span>
-<div class="c11">
-<span class="c12">SafeDrug + 장기 기능</span>
-<span data-m="hide" class="c5">MIMIC-IV 레코드를 ICD-9+10으로 재구축하고 SafeDrug에 신·간 기능 피처 주입</span>
-</div>
-<span class="c28">파이프라인 완성 · 본 학습 전</span>
+<li>
+<h3>단순한 기준선이 모델을 앞선 사례</h3>
+<p>MIMIC-IV에서 kNN과 직전 처방을 쓰는 기준선은 0.494, SafeDrug, GAMENet, MICRON은 0.440~0.449. 새 가설을 구현하기 전 사전 검증에서 확인.</p>
 </li>
-<li style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding: 20px 28px; border-bottom: 1px solid #EBEBEB; background: #F8FFE5">
-<span style="font-family: 'Anton', 'Pretendard', sans-serif; letter-spacing: 0; font-size: 24px; line-height: 32px; color: #425B00; flex: 0 0 40px">04</span>
-<div class="c11">
-<span class="c12">군집별 공정성</span>
-<span data-m="hide" class="c5">SafeDrug를 재현하고, 진단 텍스트로 방문을 군집화해 군집별 정확도 격차를 검정, 개입 9종 시험</span>
-</div>
-<span class="c23">재현 0.508~0.515 (원 논문 0.511) · 격차 0.061, p 0.003</span>
-</li>
-<li class="c20">
-<span class="c4">05</span>
-<div class="c11">
-<span class="c12">급성 attention</span>
-<span data-m="hide" class="c5">입원 시점 텍스트 attention으로 방문 표현을 바꿔 격차 원인이 표현 부족인지 절제 실험</span>
-</div>
-<span class="c23">Jaccard 0.508 → 0.518 · 격차는 그대로</span>
-</li>
-<li class="c20">
-<span class="c4">06</span>
-<div class="c11">
-<span class="c12">DDI 제약</span>
-<span data-m="hide" class="c5">SafeDrug DDI 행렬의 출처를 추적해 안전성 격차 원인을 검증하고 허용 목록 수정안 제시</span>
-</div>
-<span class="c23">초과 DDI 격차 0.030 → 0.016 · 4시드</span>
-</li>
-<li style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding: 20px 28px">
-<span class="c4">07</span>
-<div class="c11">
-<span class="c12">급성/만성 사전검증</span>
-<span data-m="hide" class="c5">급성/만성 분리 가설을 구현 전에 검증, GAMENet·MICRON 재현과 kNN 기준선 비교</span>
-</div>
-<span class="c23">가설 반증 · MIMIC-IV 기준선 0.494 &gt; 모델 0.440~0.449</span>
+<li>
+<h3>논문 투고 예정</h3>
+<p>「약물 추천 모델 SafeDrug의 DDI 제약 감사」, 정보처리학회논문지.</p>
 </li>
 </ol>
-</section>
-
-<section id="log" class="c45">
-<div class="c26">
-<span class="c18">02 실험 기록</span>
-<h2 class="c19">가설과 다르게 나온 결과를 기록합니다</h2>
-<p class="c27">가설, 확인한 값, 다음 조치 순서로 적었습니다.</p>
-</div>
-
-<div style="display: flex; flex-direction: column; border-bottom: 1px solid #1A1A1A">
-<details open class="c29">
-<summary class="c30">
-<span class="c4">01</span>
-<span class="c31">
-<span class="c32">군집 격차의 원인: 방문 표현 부족 가설</span>
-<span class="c8">트랙 04 · 05 · SafeDrug</span>
-</span>
-<span class="c33">전체 Jaccard 0.508 → 0.518, 군집 격차는 그대로</span>
-<span class="c34">펼치기 / 접기</span>
-</summary>
-<div class="c35" data-m="flush">
-<div class="c2">
-<span class="c6">1. 가설</span>
-<p class="c7">진단 텍스트로 방문을 군집화하니 군집 간 Jaccard 격차가 0.061(p 0.003)이었습니다. 방문 표현이 부족해서라고 보고 입원 시점 텍스트 attention을 넣었습니다.</p>
-</div>
-<div class="c2">
-<span class="c6">2. 확인한 값</span>
-<p class="c7">전체 Jaccard는 0.508 → 0.518로 올랐지만 군집 격차는 줄지 않았습니다. 주진단을 지도하면 hit@1은 56%였고 정확도는 떨어졌습니다.</p>
-</div>
-<div class="c2">
-<span class="c6">3. 다음</span>
-<p class="c36">표현 부족만으로는 격차가 설명되지 않았습니다. 다음으로 DDI 제약을 확인했습니다.</p>
-</div>
-</div>
-</details>
-<details class="c29">
-<summary class="c30">
-<span class="c4">02</span>
-<span class="c31">
-<span class="c32">드문 증상이 임계값 0.5에서 잡히지 않는 문제</span>
-<span class="c8">DCC 예선 · 증상 다중 라벨 분류</span>
-</span>
-<span class="c33">드문 증상 F1 0.032 → 0.387, Macro F1@0.5 0.5967 → 0.6496</span>
-<span class="c34">펼치기 / 접기</span>
-</summary>
-<div class="c35" data-m="flush">
-<div class="c2">
-<span class="c6">1. 관찰</span>
-<p class="c7">임계값 0.5에서 드문 증상의 예측 확률이 낮아 F1이 0.032에 그쳤습니다.</p>
-</div>
-<div class="c2">
-<span class="c6">2. 바꾼 것</span>
-<p class="c7">pos_weight를 (음성/양성)^0.5로 조정했습니다.</p>
-</div>
-<div class="c2">
-<span class="c6">3. 결과</span>
-<p class="c36">드문 증상 F1 0.032 → 0.387, Macro F1@0.5 0.5967 → 0.6496.</p>
-</div>
-</div>
-</details>
-<details class="c29">
-<summary class="c30">
-<span class="c4">03</span>
-<span class="c31">
-<span class="c32">DDI 페널티의 군집별 영향</span>
-<span class="c8">트랙 06 · SafeDrug · 분석 중</span>
-</span>
-<span class="c33">군집 간 초과 DDI 격차 0.030 → 0.016</span>
-<span class="c34">펼치기 / 접기</span>
-</summary>
-<div class="c35" data-m="flush">
-<div class="c2">
-<span class="c6">1. 실험</span>
-<p class="c7">DDI 페널티를 끄고 군집 간 초과 DDI 격차를 다시 쟀습니다(k=10).</p>
-</div>
-<div class="c2">
-<span class="c6">2. 확인한 값</span>
-<p class="c36">격차 0.030 → 0.016. 4개 시드가 같은 방향이었습니다.</p>
-</div>
-<div class="c2">
-<span class="c6">3. 다음</span>
-<p class="c7">환자군마다 페널티가 다르게 작동하는 것으로 보고, DDI 행렬의 출처를 추적하고 있습니다.</p>
-</div>
-</div>
-</details>
-</div>
-</section>
-
-<section id="dcc" style="background: #1A1A1A; color: #FFFFFF">
-<div style="max-width: 1200px; margin: 0 auto; padding: 88px 40px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 48px">
-<div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
-<span class="c42">03 대회 · DCC 2026 데이터+AI 크리에이터 캠프</span>
-<h2 class="c19">119 신고 전화 음성으로 증상과 신고자 성별을 분류했습니다</h2>
-<p style="margin: 0; font-size: 18px; line-height: 28px; color: #B3B3B3">음성과 전사 데이터로 증상 다중 라벨 분류 성능을 올렸습니다. 신고자 성별 분류는 혼자 구현해 제출했습니다. 5인 팀으로 대학부 본선에 진출했습니다. 본선 과제는 119 구급 통화 증상 조기예측이고, 제출 모델의 Validation 점수는 4-1 0.5302, 4-2 0.5042입니다.</p>
-<div class="c9">
-<span class="c24">PyTorch</span>
-<span class="c24">Transformers</span>
-<span class="c24">Wav2Vec2</span>
-<span class="c24">pytest</span>
-</div>
-<div class="c41">
-<a href="https://github.com/KozzilzzilE/DCC_Problem" style="padding: 16px 28px; background: #FFFFFF; color: #1A1A1A; border-radius: 999px; font-weight: 600; line-height: 20px; text-decoration: none">저장소</a>
-</div>
-</div>
-<div style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
-<div style="background: #23251F; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 16px">
-<span class="c17">증상 분류 · Macro F1@0.5</span>
-<div class="c2">
-<div class="c47">
-<span style="flex: 0 0 72px; font-family: 'Anton', 'Pretendard', sans-serif; letter-spacing: 0; font-size: 24px; line-height: 32px; color: #B3B3B3">0.5967</span>
-<div class="c48"><div style="width: 59.67%; height: 12px; background: #808080; border-radius: 999px"></div></div>
-</div>
-<div class="c47">
-<span style="flex: 0 0 72px; font-family: 'Anton', 'Pretendard', sans-serif; letter-spacing: 0; font-size: 24px; line-height: 32px; color: #C6FF00">0.6496</span>
-<div class="c48"><div style="width: 64.96%; height: 12px; background: linear-gradient(90deg, #2B3311, #C6FF00); border-radius: 999px"></div></div>
-</div>
-</div>
-<span style="font-size: 14px; line-height: 22px; color: #B3B3B3">plain BCE에서 pos_weight(power 0.5)로 바꾼 전후입니다. 최종 제출본은 TAPT+LLRD 네 시드 앙상블이고 Validation 0.6599입니다.</span>
-</div>
-<div class="c43">
-<div class="c49">
-<span style="font-family: 'Anton', 'Pretendard', sans-serif; letter-spacing: 0; font-size: 36px; line-height: 44px">0.9835</span>
-<span class="c17">성별 분류 정확도 · 단독 구현</span>
-</div>
-<div class="c49">
-<span style="font-size: 24px; line-height: 44px; font-weight: 700">본선 진출</span>
-<span class="c17">DCC 2026 대학부 · 증상 조기예측</span>
-</div>
-</div>
 </div>
 </div>
 </section>
 
-<section id="build" style="max-width: 1200px; margin: 0 auto; padding: 88px 40px 72px; box-sizing: border-box; display: flex; flex-direction: column; gap: 40px">
-<div class="c26">
-<span class="c18">04 엔지니어링</span>
-<h2 class="c19">공간 DB와 그래프 탐색 기반 서버를 만들었습니다</h2>
-<p class="c27">PostGIS, pgRouting, Kafka, 외부 AI API를 쓴 백엔드 프로젝트입니다.</p>
+<section id="dcc" class="band">
+<div class="wrap sec__grid">
+<div class="sec__head">
+<h2>DCC 2026 장려상</h2>
+<p>데이터+AI 크리에이터 캠프 대학부 본선, <a href="https://www.nia.or.kr/">한국지능정보사회진흥원</a>장상 수상. 119 신고 전화 음성으로 증상을 분류하고 예측하는 대회, 5인 팀.</p>
+<p class="sec__links"><a class="btn" href="https://github.com/KozzilzzilE/DCC_Problem">저장소</a></p>
 </div>
+<div class="sec__body">
+<p>드문 증상이 거의 안 잡히는 문제를 손실 가중치 조정으로 해결. 드문 증상 F1 0.032 → 0.387. 신고자 성별 분류는 단독 구현.</p>
 
-<article style="background: #FFFFFF; border: 1px solid #EBEBEB; border-radius: 18px; padding: 36px; display: flex; flex-wrap: wrap; gap: 32px">
-<div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
-<span class="c8">2026.08 · 코스 생성 서버 전담</span>
-<h3 class="c50">Runify</h3>
-<p class="c51">그린 도형을 강남·서초 8×8km 도보망 위의 러닝 코스로 바꾸는 계산기하·그래프 탐색 파이프라인입니다. 계단 모양 코스가 곧은 코스보다 높은 점수를 받던 채점 오류를 찾아 고쳤습니다.</p>
-<div class="c9">
-<span class="c1">Spring Boot</span>
-<span class="c1">Kafka</span>
-<span class="c1">PostGIS</span>
-<span class="c1">pgRouting</span>
+<figure class="bars">
+<p class="bars__title">증상 분류 Macro F1@0.5</p>
+<div class="bars__row"><span>조정 전</span><div class="bars__track"><div class="bars__fill" style="width: 59.67%"></div></div><b>0.5967</b></div>
+<div class="bars__row is-main"><span>조정 후</span><div class="bars__track"><div class="bars__fill" style="width: 64.96%"></div></div><b>0.6496</b></div>
+</figure>
+
+<dl class="facts">
+<div><dd>0.9835</dd><dt>신고자 성별 분류 정확도 (Wav2Vec2, 단독 구현)</dt></div>
+<div><dd>본선 진출</dd><dt>예선을 거쳐 대학부 본선 발표</dt></div>
+</dl>
 </div>
-<a href="https://github.com/KozzilzzilE/Running-Sketch-Server" class="c52">저장소 Running-Sketch-Server</a>
 </div>
-<figure class="c53">
-<img src="/images/projects/runify-course.webp" alt="같은 4km 요청의 보정 전 코스와 보정 후 코스. 보정 전 코스는 그린 도형을 벗어난 계단 모양이고, 보정 후 코스는 도형 윤곽을 따라간다" class="c54">
-<figcaption class="c5">같은 4km 요청의 보정 전(왼쪽)과 후(오른쪽)입니다. 보정 전에는 계단 코스 0.9015가 곧은 코스 0.784보다 높게 채점됐고, 보정 뒤 최선 후보는 0.889입니다(2026-08-24 실측).</figcaption>
+</section>
+
+<section id="build" class="sec wrap">
+<div class="sec__grid">
+<div class="sec__head">
+<h2>백엔드 프로젝트</h2>
+<p>지도 데이터와 경로 탐색을 다루는 서버 중심.</p>
+</div>
+<div class="sec__body">
+
+<article class="proj card">
+<h3>Runify</h3>
+<p class="proj__meta small">2026.08 / 코스 생성 서버 전담</p>
+<p>사용자가 그린 도형을 실제로 뛸 수 있는 러닝 코스로 바꿔 주는 서버. 꺾인 코스가 곧은 코스보다 높은 점수를 받던 채점 오류 발견 및 수정.</p>
+<ul class="chips"><li>Spring Boot</li><li>Kafka</li><li>PostGIS</li><li>pgRouting</li></ul>
+<a class="proj__link" href="https://github.com/KozzilzzilE/Running-Sketch-Server">저장소 Running-Sketch-Server</a>
+<figure>
+<img src="/images/projects/runify-course.webp" width="920" height="460" alt="같은 4km 요청의 보정 전 코스와 보정 후 코스. 보정 전 코스는 그린 도형을 벗어난 계단 모양이고, 보정 후 코스는 도형 윤곽을 따라간다">
+<figcaption>같은 4km 요청으로 만든 코스. 왼쪽이 수정 전, 오른쪽이 수정 후.</figcaption>
 </figure>
 </article>
 
-<article style="background: #FFFFFF; border: 1px solid #EBEBEB; border-radius: 18px; padding: 36px; display: flex; flex-wrap: wrap-reverse; gap: 32px">
-<figure class="c53">
-<img src="/images/projects/safewalk-radius.webp" alt="보행망 지도 위에 한 지점을 중심으로 반경 100m와 150m 원을 그린 그림" class="c54">
-<figcaption class="c5">한 지점에서 CCTV·범죄주의구역은 반경 150m, 보안등·안심벨은 100m 안의 시설을 셉니다.</figcaption>
+<article class="proj card">
+<h3>Safe-walk</h3>
+<p class="proj__meta small">2026.07 / 팀장, 백엔드 / 경기도 공공데이터 공모전</p>
+<p>한 지점 주변의 CCTV, 보안등, 안심벨, 범죄주의구역을 세어 보행 안전점수를 내는 API.</p>
+<ul class="chips"><li>Spring Boot</li><li>PostgreSQL</li><li>PostGIS</li></ul>
+<a class="proj__link" href="https://github.com/safe-waalk/BE">저장소 safe-waalk/BE</a>
+<figure>
+<img src="/images/projects/safewalk-radius.webp" width="1200" height="675" alt="보행망 지도 위에 한 지점을 중심으로 반경 100m와 150m 원을 그린 그림">
+<figcaption>반경 100m, 150m 안의 시설 집계.</figcaption>
 </figure>
-<div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 16px; justify-content: center">
-<span class="c8">2026.07 · Team Lead · Backend · 경기도 공공데이터 공모전</span>
-<h3 class="c50">Safe-walk</h3>
-<p class="c51">CCTV, 보안등, 안심벨, 범죄주의구역을 PostGIS로 설계하고, 반경 안의 시설을 세어 보행 안전점수를 내는 API를 만들었습니다.</p>
-<div class="c9">
-<span class="c1">Spring Boot</span>
-<span class="c1">PostgreSQL</span>
-<span class="c1">PostGIS</span>
-</div>
-<a href="https://github.com/safe-waalk/BE" class="c52">저장소 safe-waalk/BE</a>
-</div>
 </article>
 
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 12px">
-<article class="c37">
-<span class="c8">2026.11 · 3주 해커톤 · 본선 진출 · Backend</span>
-<h3 class="c21">Wayvi (ReelTrip)</h3>
-<p class="c7">릴스·쇼츠·블로그 링크를 Gemini로 분석해 장소 요약 카드를 만들고, 지도 위 여행 동선으로 잇는 서비스입니다. Gemini 추출, 요약카드, 여행계획, 공유 API를 맡았습니다.</p>
-<span class="c10">Java 21 · Spring Boot 3 · MySQL · Gemini API · Cloud Run</span>
-<a href="https://github.com/Reeltrip/Backend" class="c38">저장소</a>
+<div class="minis">
+<article class="card">
+<h3>Wayvi (ReelTrip)</h3>
+<p class="small">2026.11 / 3주 해커톤, 본선 진출</p>
+<p>릴스나 쇼츠 링크에서 장소를 뽑아 지도 위 여행 동선으로 이어 주는 서비스. 백엔드, 프론트엔드, 인프라 전담.</p>
+<p class="small minis__stack">Spring Boot 3, MySQL, Gemini API, Cloud Run</p>
+<a href="https://github.com/Reeltrip/Backend">저장소</a>
 </article>
-<article class="c37">
-<span class="c8">2026.08 · Backend</span>
-<h3 class="c21">ShiftRhythm</h3>
-<p class="c7">교대근무자를 위한 생체리듬 코칭 앱입니다. 근무표 사진을 OCR로 읽어 일정 초안을 자동으로 채웁니다.</p>
-<span class="c10">Google Document AI · MySQL · Redis</span>
-<a href="https://github.com/2026-1-midtone/Backend" class="c38">저장소</a>
+<article class="card">
+<h3>ShiftRhythm</h3>
+<p class="small">2026.08</p>
+<p>교대근무자용 생체리듬 코칭 앱. 근무표 사진을 OCR로 읽어 일정 자동 입력.</p>
+<p class="small minis__stack">Google Document AI, MySQL, Redis</p>
+<a href="https://github.com/2026-1-midtone/Backend">저장소</a>
 </article>
-<article class="c37">
-<span class="c8">2026.05 · Backend</span>
-<h3 class="c21">OnRoot AI</h3>
-<p class="c7">Q-Net 공공데이터의 시험 일정을 바탕으로 Gemini API가 맞춤 학습 계획을 만드는 자격증 학습 플래너입니다.</p>
-<span class="c10">Gemini API · Spring Data JPA · MySQL</span>
-<a href="https://github.com/On-root-AI/BE" class="c38">저장소</a>
+<article class="card">
+<h3>OnRoot AI</h3>
+<p class="small">2026.05</p>
+<p>시험 일정에 맞춰 Gemini API가 학습 계획을 짜 주는 자격증 학습 플래너.</p>
+<p class="small minis__stack">Gemini API, Spring Data JPA, MySQL</p>
+<a href="https://github.com/On-root-AI/BE">저장소</a>
 </article>
 </div>
-<p style="margin: 0; font-size: 14px; line-height: 22px; color: #4D4D4D">그 밖에: <a href="https://github.com/seung-oon/NextPerson">NextPerson</a> · Unity 6로 만든 은행 창구 시뮬레이션. 손님마다 25초 안에 DSR 한도 40%를 따져 승인 또는 거절합니다.</p>
-</section>
 
-<section id="path" style="max-width: 1200px; margin: 0 auto; padding: 72px 40px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 48px">
-<div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
-<div style="display: flex; flex-direction: column; gap: 12px">
-<span class="c18">05 해 온 일</span>
-<h2 class="c19">활동 이력</h2>
-</div>
-<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column">
-<li class="c15"><span class="c13">2026 – 현재</span><span style="font-weight: 600">의약품 추천 모델 재현성 연구 · 독립연구</span></li>
-<li class="c15"><span class="c13">2026.11</span><span>DCC 2026 대학부 본선 · Wayvi 본선 진출</span></li>
-<li class="c15"><span class="c13">2026.09</span><span>DCC 예선 · 5인 팀</span></li>
-<li class="c15"><span class="c13">2026.08</span><span>Runify · ShiftRhythm · Backend</span></li>
-<li class="c15"><span class="c13">2026.07</span><span>Safe-walk · Team Lead · 공공데이터 공모전</span></li>
-<li class="c15"><span class="c13">2026.03 – 05</span><span>멋쟁이사자처럼 14기 · Backend 1팀</span></li>
-<li style="display: flex; gap: 24px; padding: 16px 0; border-top: 1px solid #EBEBEB; border-bottom: 1px solid #EBEBEB"><span class="c13">재학 중</span><span>한성대학교 컴퓨터공학부 4학년</span></li>
-</ol>
-</div>
-<div style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 0; align-self: flex-end; border-bottom: 1px solid #EBEBEB">
-<div class="c39">
-<h3 class="c40">AI · ML</h3>
-<div class="c9">
-<span class="c16">Python</span>
-<span class="c16">PyTorch</span>
-<span class="c16">Transformers</span>
-<span class="c16">Wav2Vec2</span>
-<span class="c16">LangChain</span>
-<span class="c16">RAG</span>
-</div>
-</div>
-<div class="c39">
-<h3 class="c40">Backend</h3>
-<div class="c9">
-<span class="c1">Java</span>
-<span class="c1">Spring Boot</span>
-<span class="c1">PostgreSQL</span>
-<span class="c1">PostGIS</span>
-<span class="c1">pgRouting</span>
-<span class="c1">MySQL</span>
-<span class="c1">Redis</span>
-<span class="c1">Kafka</span>
-</div>
-</div>
-<div class="c39">
-<h3 class="c40">Infra</h3>
-<div class="c9">
-<span class="c1">AWS</span>
-<span class="c1">GCP</span>
-<span class="c1">Docker</span>
-<span class="c1">GitHub Actions</span>
-</div>
+<p class="small">그 밖에 Unity 6로 만든 은행 창구 시뮬레이션 <a href="https://github.com/seung-oon/NextPerson">NextPerson</a>.</p>
 </div>
 </div>
 </section>
 
-<section id="contact" style="max-width: 1200px; margin: 0 auto; padding: 72px 40px 96px; box-sizing: border-box">
-<div style="background: #FFFFFF; border: 1px solid #EBEBEB; border-radius: 24px; padding: 56px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px" data-m="pad">
-<div style="display: flex; flex-direction: column; gap: 12px; flex: 1 1 420px; min-width: 0">
-<span class="c18">06 연락</span>
-<h2 style="margin: 0; font-size: 32px; line-height: 48px; font-weight: 700">연구, 인턴, 협업 문의는 메일로 받습니다.</h2>
+<section id="path" class="sec wrap">
+<div class="sec__grid">
+<div class="sec__head">
+<h2>이력과 기술</h2>
 </div>
-<div class="c46">
-<a href="mailto:rlatmddbs02@gmail.com" style="white-space: nowrap; padding: 20px 32px; background: #333333; color: #FFFFFF; border-radius: 999px; font-weight: 600; line-height: 20px; text-decoration: none">rlatmddbs02@gmail.com</a>
-<a href="https://github.com/seung-oon" class="c55">GitHub</a>
-<a href="https://www.linkedin.com/in/%EC%8A%B9%EC%9C%A4-%EA%B9%80-87099041a/" class="c55">LinkedIn</a>
+<div class="sec__body">
+<dl class="rows">
+<div class="is-now"><dt>2027.03</dt><dd>한양대학교 BigDaS Lab 석사과정 입학 예정</dd></div>
+<div><dt>2026 – 현재</dt><dd>의약품 추천 모델 재현성 연구 (독립연구), 정보처리학회논문지 투고 예정</dd></div>
+<div><dt>2026.11</dt><dd>DCC 2026 대학부 본선 장려상 (한국지능정보사회진흥원장상)</dd></div>
+<div><dt>2026.11</dt><dd>한성인 프레젠테이션 대회 장려상</dd></div>
+<div><dt>2026.11</dt><dd>Wayvi 해커톤 본선 진출 (백엔드, 프론트엔드, 인프라 전담)</dd></div>
+<div><dt>2026.08</dt><dd>Runify, ShiftRhythm 백엔드</dd></div>
+<div><dt>2026.07</dt><dd>Safe-walk 팀장, 경기도 공공데이터 공모전</dd></div>
+<div><dt>2026.03 – 05</dt><dd>멋쟁이사자처럼 14기 백엔드 1팀</dd></div>
+<div><dt>재학 중</dt><dd>한성대학교 컴퓨터공학부 4학년</dd></div>
+</dl>
+
+<h3 class="sub">기술</h3>
+<dl class="rows">
+<div><dt>AI, ML</dt><dd><ul class="chips"><li class="is-dark">Python</li><li class="is-dark">PyTorch</li><li class="is-dark">Transformers</li><li class="is-dark">Wav2Vec2</li><li class="is-dark">LangChain</li><li class="is-dark">RAG</li></ul></dd></div>
+<div><dt>Backend</dt><dd><ul class="chips"><li>Java</li><li>Spring Boot</li><li>PostgreSQL</li><li>PostGIS</li><li>pgRouting</li><li>MySQL</li><li>Redis</li><li>Kafka</li></ul></dd></div>
+<div><dt>Infra</dt><dd><ul class="chips"><li>AWS</li><li>GCP</li><li>Docker</li><li>GitHub Actions</li></ul></dd></div>
+</dl>
 </div>
 </div>
 </section>
 
 </main>
 
-<footer style="border-top: 1px solid #EBEBEB">
-<div style="max-width: 1200px; margin: 0 auto; padding: 28px 40px; box-sizing: border-box; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px; line-height: 20px; color: #4D4D4D">
-<span>Seungyoon Kim · © 2026 김승윤</span>
-<a href="#top" style="padding: 12px 0; margin: -12px 0">맨 위로</a>
+<footer id="contact" class="contact">
+<div class="wrap">
+<div class="card contact__card">
+<h2>연구나 인턴, 같이 해 볼 일이 있으면 메일 주세요.</h2>
+<p class="contact__more">
+<a class="btn contact__mail" href="mailto:rlatmddbs02@gmail.com">rlatmddbs02@gmail.com</a>
+<a class="btn btn--line" href="https://github.com/seung-oon">GitHub</a>
+<a class="btn btn--line" href="https://www.linkedin.com/in/%EC%8A%B9%EC%9C%A4-%EA%B9%80-87099041a/">LinkedIn</a>
+</p>
+</div>
+<div class="contact__foot">
+<span>© 2026 김승윤</span>
+<a href="#top">맨 위로</a>
+</div>
 </div>
 </footer>
 
-</div>
-<script>
-(function(){
-var d=document,h=d.documentElement;h.classList.add('js');
-var ro=d.querySelector('[data-readout]'),base=ro?ro.textContent:'';
-d.querySelectorAll('[data-c]').forEach(function(c,i){
-c.style.transitionDelay=(i*60)+'ms';
-function on(){if(ro)ro.textContent=c.getAttribute('data-c')}
-function off(){if(ro)ro.textContent=base}
-c.addEventListener('mouseenter',on);c.addEventListener('focus',on);c.addEventListener('mouseleave',off);c.addEventListener('blur',off);
-});
-var blocks=d.querySelectorAll('main>section,main>section article,main>section details');
-blocks.forEach(function(b){b.setAttribute('data-rv','')});
-if(!('IntersectionObserver' in window)){blocks.forEach(function(b){b.classList.add('in')});d.querySelectorAll('[data-c]').forEach(function(c){c.classList.add('in')});return}
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
-blocks.forEach(function(b){io.observe(b)});
-var links={};d.querySelectorAll('nav a[href^="#"]').forEach(function(a){links[a.getAttribute('href').slice(1)]=a});
-var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){for(var k in links)links[k].removeAttribute('aria-current');var a=links[e.target.id];if(a)a.setAttribute('aria-current','true')}})},{rootMargin:'-45% 0px -50% 0px'});
-d.querySelectorAll('main>section[id]').forEach(function(x){so.observe(x)});
-})();
-</script>
+<script src="/scripts/site.js" defer></script>
 </body>
 </html>
