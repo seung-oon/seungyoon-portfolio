@@ -94,6 +94,21 @@ h1, h2, h3 { font-weight: 700; }
   @keyframes rise { from { opacity: 0; translate: 0 16px; } to { opacity: 1; translate: 0 0; } }
 }
 
+/* 한눈에 보기: 평가하는 사람이 먼저 찾는 네 가지. */
+.hero__lead--next { margin-top: 12px; font-size: 16px; line-height: 26px; }
+.glance { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.glance > div { padding: 24px; }
+.glance dd { font-size: 22px; line-height: 30px; font-weight: 700; }
+.glance dt { margin-top: 4px; font-size: 14px; line-height: 20px; color: var(--sub); }
+
+/* 연구 핵심 결과 세 가지 */
+.finds { overflow: hidden; }
+.finds > li { padding: 24px 28px; border-top: 1px solid var(--line); }
+.finds > li:first-child { border-top: 0; }
+.finds h3 { font-size: 22px; line-height: 30px; font-weight: 600; }
+.finds p { margin-top: 8px; color: var(--sub); }
+.finds .is-main { background: var(--lime-50); }
+
 /* 본문 구역: 왼쪽에 제목과 소개, 오른쪽에 내용. */
 .sec { padding-top: var(--sec); }
 .sec__grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 32px clamp(32px, 4vw, 56px); align-items: start; }
@@ -234,6 +249,7 @@ h1, h2, h3 { font-weight: 700; }
   .hero__grid, .sec__grid { grid-template-columns: minmax(0, 1fr); }
   .sec__head { position: static; }
   .minis, .found { grid-template-columns: minmax(0, 1fr); }
+  .glance { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 720px) {
   .top-bar { position: static; }
@@ -252,7 +268,8 @@ h1, h2, h3 { font-weight: 700; }
   .tracks th, .tracks td, .tracks tr > :first-child, .tracks tr > :last-child { display: block; border: 0; padding: 0; width: auto; background: none; }
   .tracks__got { grid-column: 2; margin-top: 8px; }
   .note { padding: 24px 20px; }
-  .note__steps, .facts, .open { grid-template-columns: minmax(0, 1fr); }
+  .note__steps, .facts, .open, .glance { grid-template-columns: minmax(0, 1fr); }
+  .finds > li { padding: 20px; }
   .bars { padding: 20px; }
   .bars__row { grid-template-columns: minmax(0, 1fr) minmax(4.5rem, auto); gap: 6px 12px; }
   .bars__row > span:first-child { grid-column: 1 / -1; }
